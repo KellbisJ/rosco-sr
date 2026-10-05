@@ -4,13 +4,13 @@ import CtaButtons from "../components/CtaButtons.astro";
 import QuoteCta from "../components/QuoteCta.astro";
 import StripReveal from "../components/StripReveal.astro";
 import { fireplaceReveal } from "../data/services";
-import { SITE, photo } from "../site";
+import { SITE, optimized, photo } from "../site";
 ---
 
 <Layout
   title={`About ${SITE.name} | Strip Outs & Removals Perth`}
   description={`${SITE.name} is a small Perth business doing careful strip outs, removals and renovations. Real jobs, real photos. Call or text ${SITE.phone} for a free quote.`}
-  image={photo("4.webp")}
+  image={optimized(photo("4.webp"))}
   imageAlt="Scraping back an old floor on a strip out job in Perth">
   <section class="bg-bg-base py-12 sm:py-24">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -37,10 +37,11 @@ import { SITE, photo } from "../site";
         <div
           class="overflow-hidden rounded-2xl bg-surface-alt shadow-lg ring-1 ring-border">
           <img
-            src={photo("4.webp")}
+            src={optimized(photo("4.webp"))}
             width="960"
             height="1280"
             alt="Scraping back an old floor on a strip out job in Perth"
+            fetchpriority="high"
             class="block h-auto w-full"
           />
         </div>

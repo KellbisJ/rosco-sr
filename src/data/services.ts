@@ -57,6 +57,9 @@ export interface Service {
   compare?: boolean;
   doneStep?: string;
   thumb: string;
+  // Cards show the photo next to a text heading; this alt is what puts the
+  // proof photos in Google Images.
+  thumbAlt: string;
   photos: ServicePhoto[];
 }
 
@@ -82,6 +85,8 @@ export const services: Service[] = [
     stays:
       "Whatever isn't on the list. In the bathroom pictured, the door and its frame stayed put.",
     thumb: crop("2.webp", 272, 706, 560, 560),
+    thumbAlt:
+      "Bathroom strip out in Perth: tiles off and walls taken back to render",
     photos: [
       {
         src: photo("2.webp"),
@@ -112,6 +117,8 @@ export const services: Service[] = [
       "Whatever isn't on the list. In the kitchen pictured, the floor tiles and window stayed put.",
     compare: true,
     thumb: photo("Renovations/6257921321014595423.jpg"),
+    thumbAlt:
+      "Old kitchen with cream cabinets in a Perth home, ready for removal",
     photos: [
       {
         src: photo("Renovations/6257921321014595424.jpg"),
@@ -144,7 +151,9 @@ export const services: Service[] = [
       "Glue and adhesive, scraped back",
       "All the rubbish, carted away",
     ],
-    thumb: photo("4.webp"),
+    thumb: `${photo("4.webp")}?tr=f-auto,q-auto,w-720`,
+    thumbAlt:
+      "Worker scraping old floor adhesive off a concrete slab in a Perth home",
     photos: [
       {
         src: photo("4.webp"),
@@ -179,6 +188,8 @@ export const services: Service[] = [
     stays:
       "Whatever isn't on the list. On the jobs pictured, the fireplace and hearth tiles stayed intact, and the fence, paving and garden bed stayed as they were.",
     thumb: fireplaceReveal.before,
+    thumbAlt:
+      "Timber fireplace mantel in a Perth home, before removal",
     photos: [
       {
         src: photo("6.webp"),
@@ -215,7 +226,9 @@ export const services: Service[] = [
       "Concrete cutting and core drilling",
     ],
     doneStep: "We prep the surface",
-    thumb: photo("12.webp"),
+    thumb: `${photo("12.webp")}?tr=f-auto,q-auto,w-720`,
+    thumbAlt:
+      "Worker grinding and preparing a bare concrete floor on a Perth job",
     photos: [
       {
         src: photo("12.webp"),

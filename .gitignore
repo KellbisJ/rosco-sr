@@ -32,3 +32,6 @@ knowledge/
 
 # Impeccable live-design state (local only, machine-specific)
 .impeccable/
+
+# SEO audit artifacts (reports, crawl snapshots, Lighthouse runs)
+seo-audit/

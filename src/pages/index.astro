@@ -6,7 +6,7 @@ import HowItWorks from "../components/HowItWorks.astro";
 import QuoteCta from "../components/QuoteCta.astro";
 import StripReveal from "../components/StripReveal.astro";
 import { fireplaceReveal } from "../data/services";
-import { SITE, crop, photo } from "../site";
+import { SITE, crop, optimized, photo } from "../site";
 
 // Collages are trimmed at the bottom to drop the app watermark.
 const works = [
@@ -21,7 +21,11 @@ const works = [
     alt: "Worker scraping the remains of an old floor off a concrete slab in a Perth home",
   },
   {
-    src: crop("2.webp", 0, 0, 1280, 1232),
+    // Resize FIRST, then extract: ImageKit applies transforms left-to-right
+    // and ignores a resize placed after cm-extract. 63 KB vs 181 KB.
+    src:
+      photo("2.webp") +
+      "?tr=w-720,f-auto,q-auto,cm-extract,x-0,y-0,w-720,h-693",
     label: "Wall tiles off, back to render",
     alt: "Bathroom walls before and after tile removal, taken back to render in a Perth home",
   },
@@ -46,7 +50,7 @@ const works = [
 <Layout
   title={`Strip Outs Perth | Bathrooms, Kitchens & Floors | ${SITE.name}`}
   description={`Strip outs across Perth: bathrooms, kitchens, floors and tiles. Rubbish gone, site left clean for the next trade. Free quotes. Call or text ${SITE.phone}.`}
-  image={fireplaceReveal.before}
+  image={optimized(fireplaceReveal.before)}
   imageAlt={fireplaceReveal.beforeAlt}>
   <section class="bg-bg-base pb-16 pt-10 sm:pb-24 sm:pt-16" aria-labelledby="hero-heading">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

@@ -1,7 +1,7 @@
 ---
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import { SITE, photo } from "../site";
+import { SITE, optimized, photo } from "../site";
 import { services } from "../data/services";
 import "../styles/global.css";
 
@@ -22,7 +22,7 @@ const {
   canonical = "",
   ogTitle = title,
   ogDescription = description,
-  image = photo("12.webp"),
+  image = optimized(photo("12.webp")),
   imageAlt = `Surface preparation work by ${SITE.name} in Perth, WA`,
   schema = [],
 } = Astro.props;
@@ -40,7 +40,7 @@ const business = {
     "Strip outs, non-structural demolition, bathroom and kitchen removal, floor and tile removal, floor grinding, surface preparation, and kitchen and floor renovations in Perth, Western Australia.",
   url: `${SITE.url}/`,
   logo: SITE.logo,
-  image: photo("12.webp"),
+  image: optimized(photo("12.webp")),
   telephone: SITE.phoneTel,
   email: SITE.email,
   areaServed: {
@@ -65,12 +65,18 @@ const business = {
           url: `${SITE.url}/services/${s.slug}/`,
         },
       })),
-      ...["Kitchen Renovations", "Floor Renovations", "Rubbish Removal"].map(
-        (name) => ({
-          "@type": "Offer",
-          itemOffered: { "@type": "Service", name },
-        }),
-      ),
+      ...[
+        ["Kitchen Renovations", "/services/#renovations"],
+        ["Floor Renovations", "/services/#renovations"],
+        ["Rubbish Removal", "/services/"],
+      ].map(([name, path]) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name,
+          url: `${SITE.url}${path}`,
+        },
+      })),
     ],
   },
 };

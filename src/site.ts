@@ -31,3 +31,11 @@ export const photo = (path: string) =>
 // separate, aligned layers for the strip-back reveal.
 export const crop = (path: string, x: number, y: number, w: number, h: number) =>
   `${photo(path)}?tr=cm-extract,x-${x},y-${y},w-${w},h-${h}`;
+
+// Display-size an image with fixed quality: raw masters ship as 155–265 KB
+// JPEG, this lands around 73–90 KB WebP (measured). 960px covers the largest
+// display size (36rem cap) at ~1.7x; ImageKit never upscales past the source.
+export const optimized = (src: string) =>
+  src.includes("?tr=")
+    ? `${src},f-auto,q-70`
+    : `${src}?tr=f-auto,q-70,w-960`;

@@ -6,7 +6,7 @@ import QuoteCta from "../../components/QuoteCta.astro";
 import StripReveal from "../../components/StripReveal.astro";
 import { Check } from "@lucide/astro";
 import { services, type Service } from "../../data/services";
-import { SITE, nb } from "../../site";
+import { SITE, nb, optimized } from "../../site";
 
 export function getStaticPaths() {
   return services.map((service) => ({
@@ -70,7 +70,7 @@ const figureFit =
 <Layout
   title={service.title}
   description={service.description}
-  image={og.src}
+  image={optimized(og.src)}
   imageAlt={og.alt}
   schema={schema}>
   <section class="bg-bg-base py-10 sm:py-20">
@@ -103,7 +103,7 @@ const figureFit =
                 {pair.map((p) => (
                   <div class="relative aspect-[3/4] bg-surface-alt">
                     <img
-                      src={p.src}
+                      src={optimized(p.src)}
                       alt={p.alt}
                       width={p.width}
                       height={p.height}
@@ -126,16 +126,21 @@ const figureFit =
               class="mx-auto w-full max-w-lg"
             />
           ) : (
-            <figure class={figureFit}>
+            // Width-capped figure + h-auto/w-full img: the aspect ratio from
+            // the img attrs reserves the box pre-load, so nothing shifts
+            // when the (transformed) photo arrives.
+            <figure
+              class="mx-auto w-full overflow-hidden rounded-2xl bg-surface shadow-lg ring-1 ring-border"
+              style={`max-width: min(${((36 * heroPhoto.width) / heroPhoto.height).toFixed(2)}rem, 100%)`}>
               <img
-                src={heroPhoto.src}
+                src={optimized(heroPhoto.src)}
                 width={heroPhoto.width}
                 height={heroPhoto.height}
                 alt={heroPhoto.alt}
                 fetchpriority="high"
-                class="block h-auto max-h-[36rem] w-auto max-w-full"
+                class="block h-auto w-full"
               />
-              <figcaption class="w-0 min-w-full px-5 py-3 text-sm text-text-secondary">
+              <figcaption class="px-5 py-3 text-sm text-text-secondary">
                 {heroPhoto.caption}
               </figcaption>
             </figure>

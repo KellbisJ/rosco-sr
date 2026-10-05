@@ -26,9 +26,9 @@ const footerLinks = {
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
       <div>
-        <h2 class="text-sm font-semibold uppercase tracking-wider text-text-secondary">
+        <p class="text-sm font-semibold uppercase tracking-wider text-text-secondary">
           {SITE.name}
-        </h2>
+        </p>
         <p class="mt-4 text-sm leading-6 text-text-secondary">
           Strip outs, removals, non-structural demolition, and kitchen and floor
           renovations in Perth, Western Australia.
@@ -37,9 +37,9 @@ const footerLinks = {
       {
         Object.entries(footerLinks).map(([category, links]) => (
           <div>
-            <h2 class="text-sm font-semibold uppercase tracking-wider text-text-secondary">
+            <p class="text-sm font-semibold uppercase tracking-wider text-text-secondary">
               {category}
-            </h2>
+            </p>
             <ul class="mt-4 space-y-2" aria-label={`${category} links`}>
               {links.map((link) => (
                 <li>
