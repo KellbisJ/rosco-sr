@@ -8,7 +8,7 @@ export const SITE = {
   phoneTel: "+61406917864",
   email: "rosco.s.r.service@gmail.com",
   // Google Analytics 4 measurement ID ("G-XXXXXXXXXX"). Empty = no tracking.
-  gaId: "",
+  gaId: "G-DSVM3E4RF4",
 };
 
 // Text-message link with an optional starter message. iOS and Android both
