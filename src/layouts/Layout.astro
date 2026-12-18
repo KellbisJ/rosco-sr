@@ -17,13 +17,13 @@ interface Props {
 }
 
 const {
-  title = `Strip Outs & Removals Perth | ${SITE.name}`,
-  description = `Strip outs, removals and non-structural demolition across Perth, WA. Call or text ${SITE.phone} for a free quote.`,
+  title = `Property Maintenance Perth | Handyman, Reno & Strip Outs | ${SITE.name}`,
+  description = `Property maintenance across Perth for homeowners and property managers. Handyman jobs, end-of-lease cleaning, painting, garden, renovations, strip outs and non-structural demolition. Free quotes. Call or text ${SITE.phone}.`,
   canonical = "",
   ogTitle = title,
   ogDescription = description,
-  image = optimized(photo("12.webp")),
-  imageAlt = `Surface preparation work by ${SITE.name} in Perth, WA`,
+  image = optimized(photo("dec-2026/photo_2026-12-17_21-41-13.jpg")),
+  imageAlt = `A Perth home kept in order by ${SITE.name}`,
   schema = [],
 } = Astro.props;
 
@@ -37,10 +37,10 @@ const business = {
   "@id": `${SITE.url}/#business`,
   name: SITE.name,
   description:
-    "Strip outs, non-structural demolition, bathroom and kitchen removal, floor and tile removal, floor grinding, surface preparation, and kitchen and floor renovations in Perth, Western Australia.",
+    "Property maintenance, handyman jobs, end-of-lease cleaning, painting, garden and yard maintenance, renovations, strip outs, non-structural demolition and licensed trades across Perth, Western Australia.",
   url: `${SITE.url}/`,
   logo: SITE.logo,
-  image: optimized(photo("12.webp")),
+  image: optimized(photo("dec-2026/photo_2026-12-17_21-41-13.jpg")),
   telephone: SITE.phoneTel,
   email: SITE.email,
   areaServed: {
@@ -55,7 +55,7 @@ const business = {
   },
   hasOfferCatalog: {
     "@type": "OfferCatalog",
-    name: "Strip out and removal services",
+    name: "Property maintenance and renovation services",
     itemListElement: [
       ...services.map((s) => ({
         "@type": "Offer",
@@ -66,9 +66,8 @@ const business = {
         },
       })),
       ...[
-        ["Kitchen Renovations", "/services/#renovations"],
-        ["Floor Renovations", "/services/#renovations"],
-        ["Rubbish Removal", "/services/"],
+        ["Licensed Trades", "/services/property-maintenance/"],
+        ["Rubbish Removal", "/services/property-maintenance/"],
       ].map(([name, path]) => ({
         "@type": "Offer",
         itemOffered: {
@@ -90,6 +89,7 @@ const business = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={fullCanonical} />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="ROSCO S&R summary" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
 
     <!-- Open Graph / Facebook -->
@@ -116,9 +116,16 @@ const business = {
       ))
     }
 
+    <link rel="preload" href="/fonts/prata-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <script is:inline>
+      // Armed only when JS runs: scroll reveals stay hidden until observed.
+      document.documentElement.classList.add("js");
+    </script>
 
     <!-- Without JS: the reveal shows the finished job, and the menu button
          (which can't open) is hidden; the footer lists every page. -->
@@ -169,11 +176,73 @@ const business = {
       )
     }
   </head>
-  <body class="bg-bg-base text-text-body min-h-screen flex flex-col">
+  <body id="top" class="flex min-h-screen flex-col bg-bone font-sans text-ink-2 antialiased">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:bg-ink focus:px-4 focus:py-3 focus:text-[11px] focus:font-bold focus:uppercase focus:tracking-[0.16em] focus:text-bone">
+      Skip to content
+    </a>
+    <div
+      id="scroll-progress"
+      aria-hidden="true"
+      class="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[2px] origin-left bg-sand"
+      style="transform: scaleX(0)">
+    </div>
     <Header />
-    <main class="flex-1">
+    <main id="main" class="flex-1">
       <slot />
     </main>
     <Footer />
+
+    <script>
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      // Scroll progress: the sand hairline under the bar.
+      const progress = document.getElementById("scroll-progress");
+      if (progress) {
+        let ticking = false;
+        const set = () => {
+          ticking = false;
+          const h = document.documentElement;
+          const max = h.scrollHeight - h.clientHeight;
+          const p = max > 0 ? Math.min(1, Math.max(0, h.scrollTop / max)) : 0;
+          progress.style.transform = `scaleX(${p})`;
+        };
+        const onScroll = () => {
+          if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(set);
+          }
+        };
+        addEventListener("scroll", onScroll, { passive: true });
+        addEventListener("resize", onScroll);
+        set();
+      }
+
+      // One reveal grammar: rise 24px and fade, 70ms stagger inside a group.
+      const els = [...document.querySelectorAll<HTMLElement>(".rv")];
+      if (reduce || !("IntersectionObserver" in window)) {
+        els.forEach((el) => el.classList.add("shown"));
+      } else {
+        const counts = new Map<Element, number>();
+        els.forEach((el) => {
+          const parent = el.parentElement ?? document.body;
+          const i = counts.get(parent) ?? 0;
+          counts.set(parent, i + 1);
+          el.style.setProperty("--rv-delay", `${(i % 6) * 70}ms`);
+        });
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) {
+              if (!e.isIntersecting) continue;
+              e.target.classList.add("shown");
+              io.unobserve(e.target);
+            }
+          },
+          { threshold: 0.12, rootMargin: "0px 0px -6% 0px" },
+        );
+        els.forEach((el) => io.observe(el));
+      }
+    </script>
   </body>
 </html>

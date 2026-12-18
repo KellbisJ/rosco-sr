@@ -35,3 +35,5 @@ knowledge/
 
 # SEO audit artifacts (reports, crawl snapshots, Lighthouse runs)
 seo-audit/
+
+.pi/

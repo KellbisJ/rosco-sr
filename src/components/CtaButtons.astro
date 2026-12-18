@@ -8,18 +8,30 @@ interface Props {
   // e.g. "bathroom strip outs" — starts the text message for them.
   service?: string;
   align?: "start" | "center";
+  // Over a photograph: bone on ink.
+  onDark?: boolean;
   class?: string;
 }
 
-const { service, align = "start", class: className = "" } = Astro.props;
+const {
+  service,
+  align = "start",
+  onDark = false,
+  class: className = "",
+} = Astro.props;
 const center = align === "center";
 
-const solid =
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-primary/25 transition-all duration-300 hover:bg-primary-hover hover:shadow-xl hover:shadow-primary/30 motion-safe:hover:-translate-y-0.5 active:duration-100 motion-safe:active:translate-y-0 motion-safe:active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
-const outline =
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-surface px-6 py-3 text-sm font-semibold text-primary ring-1 ring-primary/30 transition-all duration-150 hover:bg-primary-light hover:ring-primary motion-safe:active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
-const link =
-  "inline-flex min-h-11 items-center gap-2 rounded-md px-1 text-sm font-semibold text-primary underline decoration-primary/30 underline-offset-4 transition-colors hover:text-primary-hover hover:decoration-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+const base =
+  "inline-flex min-h-12 items-center justify-center gap-2 px-7 py-3 text-[12px] font-bold uppercase tracking-[0.2em] transition-[background-color,border-color,color,transform] duration-300 motion-safe:hover:-translate-y-0.5 active:duration-100 motion-safe:active:translate-y-0 motion-safe:active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sand";
+const solid = onDark
+  ? `${base} bg-bone text-ink hover:bg-ocean hover:text-bone`
+  : `${base} bg-ocean text-bone hover:bg-ocean-deep`;
+const outline = onDark
+  ? `${base} border border-bone/50 text-bone hover:border-bone hover:bg-bone/10`
+  : `${base} border border-ocean/40 text-ocean hover:border-ocean hover:bg-ocean-light`;
+const link = onDark
+  ? "inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-bone underline decoration-sand underline-offset-4 transition-colors hover:text-sand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sand"
+  : "inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-ink underline decoration-sand underline-offset-4 transition-colors hover:text-sand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sand";
 ---
 
 <div

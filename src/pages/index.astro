@@ -1,140 +1,318 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import CtaButtons from "../components/CtaButtons.astro";
-import ServiceCards from "../components/ServiceCards.astro";
+import ServicesTable from "../components/ServicesTable.astro";
 import HowItWorks from "../components/HowItWorks.astro";
 import QuoteCta from "../components/QuoteCta.astro";
 import StripReveal from "../components/StripReveal.astro";
 import { fireplaceReveal } from "../data/services";
 import { SITE, crop, optimized, photo } from "../site";
 
-// Collages are trimmed at the bottom to drop the app watermark.
+const dec = (file: string, w: number) =>
+  `${photo(`dec-2026/${file}.jpg`)}?tr=w-${w},f-auto,q-72`;
+
+const heroImg = dec("photo_2026-12-17_21-41-13", 2000);
+const bandImg = dec("photo_2026-12-17_21-43-08", 1800);
+const pmImg = dec("photo_2026-12-17_21-44-08", 1000);
+
 const works = [
   {
-    src: crop("1.webp", 0, 0, 800, 770),
-    label: "Pergola removal",
-    alt: "Before and after of a pergola taken down beside a Perth home",
+    href: "/services/property-maintenance/",
+    src: dec("photo_2026-12-17_21-40-42", 900),
+    alt: "A Perth backyard cleared of garden waste and left tidy",
+    name: "Property maintenance",
+    tag: "Yard cleared",
   },
   {
-    src: photo("4.webp"),
-    label: "Scraping back an old floor",
-    alt: "Worker scraping the remains of an old floor off a concrete slab in a Perth home",
+    href: "/services/renovations/",
+    src: `${photo("Renovations/6257921321014595422.jpg")}?tr=w-900,f-auto,q-72`,
+    alt: "A renovated Perth kitchen with new cabinets and a marble-look splashback",
+    name: "Renovations & refreshes",
+    tag: "Kitchen reno",
   },
   {
-    // Resize FIRST, then extract: ImageKit applies transforms left-to-right
-    // and ignores a resize placed after cm-extract. 63 KB vs 181 KB.
-    src:
-      photo("2.webp") +
-      "?tr=w-720,f-auto,q-auto,cm-extract,x-0,y-0,w-720,h-693",
-    label: "Wall tiles off, back to render",
-    alt: "Bathroom walls before and after tile removal, taken back to render in a Perth home",
-  },
-  {
-    src: photo("Renovations/6257921321014595426.jpg"),
-    label: "Floor renovation",
-    alt: "Renovated floor in a Perth living room with sliding doors",
-  },
-  {
-    src: photo("12.webp"),
-    label: "Surface prep",
-    alt: "Worker preparing a bare concrete floor on a Perth job",
-  },
-  {
-    src: photo("11.webp"),
-    label: "Stripped back to the slab",
-    alt: "Empty room stripped back to a clean concrete slab, Perth",
+    href: "/services/non-structural-demolition/",
+    src: crop("6.webp", 137, 407, 466, 466),
+    alt: "Timber fireplace mantel in a Perth home, before removal",
+    name: "Strip outs",
+    tag: "Mantel off, intact",
   },
 ];
+
+const sheet: [string, string][] = [
+  ["Phone", SITE.phone],
+  ["Email", SITE.email],
+  ["Based", "Perth, WA"],
+  ["For", "Homeowners · Property managers"],
+  ["Quotes", "Free. Call or text."],
+  ["Trades", "Electrical · Plumbing · Gas, via licensed subbies"],
+];
+
+const pmPoints = [
+  "Vacate-ready cleans and yard tidy-ups",
+  "Handyman repairs between tenants",
+  "Kitchen, bathroom and floor refreshes",
+  "Licensed electrical, plumbing and gas through our subbies",
+];
+
+const inlineLink =
+  "font-semibold text-bone underline decoration-sand underline-offset-4 transition-colors hover:text-sand";
 ---
 
 <Layout
-  title={`Strip Outs Perth | Bathrooms, Kitchens & Floors | ${SITE.name}`}
-  description={`Strip outs across Perth: bathrooms, kitchens, floors and tiles. Rubbish gone, site left clean for the next trade. Free quotes. Call or text ${SITE.phone}.`}
-  image={optimized(fireplaceReveal.before)}
-  imageAlt={fireplaceReveal.beforeAlt}>
-  <section class="bg-bg-base pb-16 pt-10 sm:pb-24 sm:pt-16" aria-labelledby="hero-heading">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16">
-        <div class="max-w-xl">
-          <h1
-            id="hero-heading"
-            class="text-4xl font-bold tracking-tight text-balance text-ink sm:text-6xl">
-            Strip Outs &amp; Removals in Perth
-          </h1>
-          <p class="mt-6 text-lg leading-8 text-text-body">
-            We take out what's going and leave what's staying. Kitchens,
-            bathrooms, floors and tiles come out, the rubbish goes with us, and
-            your place is left clean for the next trade. Homeowner jobs right
-            across Perth.
-          </p>
-          <CtaButtons class="mt-8" />
-        </div>
-        <StripReveal
-          reveal={fireplaceReveal}
-          caption="Mantel off. Fireplace intact."
-          eager
-          class="mx-auto w-full max-w-md lg:max-w-lg"
-        />
+  title={`Property Maintenance Perth | Handyman, Reno & Strip Outs | ${SITE.name}`}
+  description={`Property maintenance across Perth for homeowners and property managers. Handyman jobs, end-of-lease cleaning, painting, garden, renovations, strip outs and non-structural demolition. Free quotes. Call or text ${SITE.phone}.`}
+  image={optimized(photo("dec-2026/photo_2026-12-17_21-41-13.jpg"))}
+  imageAlt="A Perth home with a tidy front garden, kept in order by ROSCO S&R">
+  <section
+    class="relative h-[92svh] min-h-[560px] overflow-hidden"
+    aria-labelledby="hero-heading">
+    <img
+      src={heroImg}
+      alt="A brick home in Perth with a tidy front garden and lawn"
+      fetchpriority="high"
+      decoding="async"
+      class="hero-img h-full w-full object-cover object-[50%_62%]" />
+    <div
+      class="absolute inset-0 bg-[linear-gradient(rgb(15_23_42/0.46),rgb(15_23_42/0.04)_42%,rgb(15_23_42/0.74))]">
+    </div>
+    <div
+      class="absolute inset-x-0 bottom-0 z-10 px-[clamp(20px,4.5vw,64px)] pb-[clamp(32px,7vh,72px)]">
+      <div class="mx-auto max-w-[1240px]">
+        <h1
+          id="hero-heading"
+          class="max-w-[22ch] font-serif text-[clamp(30px,5vw,64px)] leading-[1.08] tracking-[0.01em] text-bone">
+          <span class="hero-line"><span>Property maintenance,</span></span>
+          <span class="hero-line"><span>kept in order.</span></span>
+        </h1>
+        <p class="mt-5 max-w-[54ch] text-base leading-7 text-bone/90">
+          From a squeaky door to a full renovation. One crew for homeowners and
+          property managers across Perth.{" "}
+          <a href="/contact/#quote-form" class={inlineLink}>Get a free quote</a>{" "}
+          or{" "}
+          <a href={`tel:${SITE.phoneTel}`} class={inlineLink}>call {SITE.phone}</a>.
+        </p>
       </div>
     </div>
   </section>
 
-  <section class="bg-surface-alt py-20 sm:py-28" aria-labelledby="what-we-do">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="mx-auto max-w-xl text-center">
+  <section
+    class="px-[clamp(20px,4.5vw,64px)] py-[clamp(72px,11vh,132px)]"
+    aria-labelledby="intro-heading">
+    <div
+      class="mx-auto grid max-w-[1080px] grid-cols-1 gap-x-16 gap-y-12 lg:grid-cols-[1.2fr_0.8fr]">
+      <div class="rv">
         <h2
-          id="what-we-do"
-          class="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-          What we do
+          id="intro-heading"
+          class="max-w-[20ch] font-serif text-[clamp(26px,3.4vw,42px)] leading-[1.22] text-ink">
+          The small jobs, the big jobs,{" "}
+          <span class="text-sand">and the ones in between.</span>
         </h2>
-        <p class="mt-4 text-lg leading-7 text-text-body">
-          Everything that has to come out before the new work goes in.
+        <p class="mt-6 max-w-[48ch] text-base leading-7 text-mut">
+          ROSCO S&amp;R is a small Perth crew keeping houses in order. Homeowners
+          and property managers both call us. The jobs range from a loose handle
+          to a whole kitchen pulled out and carted away.
         </p>
+        <p class="mt-4 max-w-[48ch] text-base leading-7 text-mut">
+          Handyman jobs, end-of-lease cleans, painting, garden tidy-ups,
+          kitchens, bathrooms and floors. Strip outs and non-structural
+          demolition too. When a job needs a licence, our subcontractors handle
+          the electrical, plumbing and gas.
+        </p>
+        <CtaButtons class="mt-8" />
       </div>
-      <div class="mt-12">
-        <ServiceCards />
-      </div>
-    </div>
-  </section>
 
-  <section class="bg-bg-base py-20 sm:py-28" aria-labelledby="our-work">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="mx-auto max-w-xl text-center">
-        <h2
-          id="our-work"
-          class="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-          Our work
-        </h2>
-        <p class="mt-4 text-lg leading-7 text-text-body">
-          Real photos from recent strip out, removal and renovation jobs around Perth.
-        </p>
-      </div>
-      <ul class="mt-12 grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3">
+      <dl class="rv border-t border-rule">
         {
-          works.map((work) => (
-            <li>
-              <figure class="group overflow-hidden rounded-2xl bg-surface shadow-lg ring-1 ring-border">
-                <div class="aspect-square overflow-hidden bg-surface-alt">
-                  <img
-                    src={work.src}
-                    alt={work.alt}
-                    loading="lazy"
-                    decoding="async"
-                    class="h-full w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-110"
-                  />
-                </div>
-                <figcaption class="px-3 py-3 text-sm font-semibold text-ink sm:px-5 sm:py-4">
-                  {work.label}
-                </figcaption>
-              </figure>
-            </li>
+          sheet.map(([label, value]) => (
+            <div class="grid grid-cols-[96px_1fr] gap-4 border-b border-rule py-4 sm:grid-cols-[110px_1fr]">
+              <dt class="pt-0.5 text-[11px] font-bold uppercase tracking-[0.2em] text-mut-2">
+                {label}
+              </dt>
+              <dd class="break-words text-[15px] leading-6 text-ink">{value}</dd>
+            </div>
           ))
         }
-      </ul>
+      </dl>
+    </div>
+  </section>
+
+  <section
+    class="relative h-[64svh] min-h-[380px] overflow-hidden"
+    aria-label="Property maintenance across Perth">
+    <img
+      src={bandImg}
+      alt="A side patio and garden tidied up beside a Perth home"
+      loading="lazy"
+      decoding="async"
+      class="band-parallax h-full w-full object-cover" />
+    <div class="absolute inset-0 bg-ink/50"></div>
+    <div
+      class="absolute inset-0 z-10 flex flex-col items-center justify-center gap-4 px-[clamp(20px,4.5vw,64px)] text-center">
+      <span class="block h-px w-14 bg-sand" aria-hidden="true"></span>
+      <h2
+        class="font-serif text-[clamp(24px,3.6vw,46px)] leading-[1.2] tracking-[0.06em] text-bone">
+        KEPT IN ORDER, INSIDE AND OUT
+      </h2>
+      <p class="text-xs uppercase tracking-[0.22em] text-bone/80">
+        Perth · Western Australia
+      </p>
+    </div>
+  </section>
+
+  <section
+    id="services"
+    class="scroll-mt-20 px-[clamp(20px,4.5vw,64px)] py-[clamp(72px,11vh,132px)]"
+    aria-labelledby="services-heading">
+    <div class="mx-auto max-w-[1080px]">
+      <h2
+        id="services-heading"
+        class="rv font-serif text-[clamp(24px,3vw,38px)] leading-[1.2] text-ink">
+        What we do
+      </h2>
+      <p class="rv mb-11 mt-2 max-w-[56ch] text-base leading-7 text-mut">
+        Everything a house needs to stay in order, from one crew. Pick the job
+        below. Or call and tell us what's going on.
+      </p>
+      <ServicesTable />
+      <p class="rv mt-8 text-sm leading-6 text-mut">
+        Something not on the list?{" "}
+        <a
+          href={`tel:${SITE.phoneTel}`}
+          class="font-semibold text-ink underline decoration-sand underline-offset-4 transition-colors hover:text-sand">
+          Call
+        </a>{" "}
+        or{" "}
+        <a
+          href="/contact/#quote-form"
+          class="font-semibold text-ink underline decoration-sand underline-offset-4 transition-colors hover:text-sand">
+          send the details
+        </a>. If it's a job around the house, we'll tell you straight.
+      </p>
+    </div>
+  </section>
+
+  <section
+    class="bg-wash px-[clamp(20px,4.5vw,64px)] py-[clamp(72px,11vh,132px)]"
+    aria-labelledby="pm-heading">
+    <div
+      class="mx-auto grid max-w-[1080px] grid-cols-1 items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+      <div class="rv">
+        <h2
+          id="pm-heading"
+          class="max-w-[18ch] font-serif text-[clamp(26px,3.4vw,42px)] leading-[1.22] text-ink">
+          For property managers
+        </h2>
+        <p class="mt-5 max-w-[48ch] text-base leading-7 text-mut">
+          Keep every property on your rent roll ready for the next tenant. One
+          number for the handyman job, the vacate clean, the garden tidy-up and
+          the refresh in between.
+        </p>
+        <ul class="mt-8 border-t border-rule">
+          {
+            pmPoints.map((point) => (
+              <li class="border-b border-rule py-3.5 text-[15px] leading-6 text-ink">
+                {point}
+              </li>
+            ))
+          }
+        </ul>
+        <a
+          href="/property-managers/"
+          class="group mt-8 inline-block py-3 text-[11px] font-bold uppercase tracking-[0.2em] text-ink transition-colors hover:text-sand">
+          How we work with property managers<span
+            class="ml-1.5 inline-block transition-transform duration-300 motion-safe:group-hover:translate-x-1"
+            aria-hidden="true">→</span>
+        </a>
+      </div>
+      <figure class="rv overflow-hidden bg-bone ring-1 ring-rule">
+        <img
+          src={pmImg}
+          alt="A carport repainted in a fresh two-tone finish at a Perth home"
+          loading="lazy"
+          decoding="async"
+          class="aspect-[4/5] w-full object-cover transition-transform duration-[1400ms] ease-[cubic-bezier(.16,1,.3,1)] motion-safe:hover:scale-[1.04]" />
+        <figcaption class="border-t border-rule px-4 py-3 text-sm text-mut">
+          Carport repainted
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section
+    id="work"
+    class="scroll-mt-20 bg-ocean px-[clamp(20px,4.5vw,64px)] py-[clamp(72px,11vh,132px)] text-bone"
+    aria-labelledby="work-heading">
+    <div class="mx-auto max-w-[1240px]">
+      <h2
+        id="work-heading"
+        class="rv font-serif text-[clamp(24px,3vw,38px)] leading-[1.2] text-bone">
+        Recent work
+      </h2>
+      <p class="rv mb-12 mt-2 max-w-[56ch] text-base leading-7 text-bone/70">
+        Real jobs around Perth. A yard cleared of green waste, a kitchen brought
+        back, a fireplace left intact when the mantel came off.
+      </p>
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+        {
+          works.map((work) => (
+            <a
+              href={work.href}
+              class="group rv relative block overflow-hidden bg-ocean-deep focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sand">
+              <img
+                src={work.src}
+                alt={work.alt}
+                loading="lazy"
+                decoding="async"
+                class="aspect-[4/5] w-full object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(.16,1,.3,1)] motion-safe:group-hover:scale-[1.06]"
+              />
+              <span class="absolute inset-x-0 bottom-0 flex items-baseline justify-between gap-4 bg-[linear-gradient(transparent,rgb(15_23_42/0.82))] px-4 pb-4 pt-12">
+                <b class="font-serif text-[19px] font-normal leading-snug text-bone">
+                  {work.name}
+                </b>
+                <span class="whitespace-nowrap text-[11px] uppercase tracking-[0.18em] text-bone/80">
+                  {work.tag}
+                </span>
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section
+    class="px-[clamp(20px,4.5vw,64px)] py-[clamp(72px,11vh,132px)]"
+    aria-labelledby="standard-heading">
+    <div
+      class="mx-auto grid max-w-[1080px] grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
+      <div class="rv">
+        <span class="block h-px w-14 bg-sand" aria-hidden="true"></span>
+        <h2
+          id="standard-heading"
+          class="mt-6 max-w-[16ch] font-serif text-[clamp(26px,3.4vw,42px)] leading-[1.22] text-ink">
+          Take out what's going. Leave what's staying.
+        </h2>
+        <p class="mt-5 max-w-[44ch] text-base leading-7 text-mut">
+          The rubbish goes with us and the place is left clean, whether it's
+          one mantel or a whole kitchen.
+        </p>
+        <a
+          href="/services/non-structural-demolition/"
+          class="group mt-8 inline-block py-3 text-[11px] font-bold uppercase tracking-[0.2em] text-ink transition-colors hover:text-sand">
+          See the non-structural demolition work<span
+            class="ml-1.5 inline-block transition-transform duration-300 motion-safe:group-hover:translate-x-1"
+            aria-hidden="true">→</span>
+        </a>
+      </div>
+      <StripReveal
+        reveal={fireplaceReveal}
+        caption="Mantel off. Fireplace intact."
+        class="mx-auto w-full max-w-md" />
     </div>
   </section>
 
   <HowItWorks />
 
-  <QuoteCta heading="Need a room stripped out before the work starts?" />
+  <QuoteCta heading="Need a hand around the house?" />
 </Layout>

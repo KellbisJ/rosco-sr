@@ -4,11 +4,12 @@ import ServiceCards from "../components/ServiceCards.astro";
 import HowItWorks from "../components/HowItWorks.astro";
 import QuoteCta from "../components/QuoteCta.astro";
 import StripReveal from "../components/StripReveal.astro";
+import VideoEmbed from "../components/VideoEmbed.astro";
 import { ArrowRight, Pause, Play } from "@lucide/astro";
 import { pergolaReveal } from "../data/services";
 import { SITE, nb, photo, quoteText, smsHref } from "../site";
 
-const video = (id: string, caption: string) => ({
+const legacyVideo = (id: string, caption: string) => ({
   src: photo(`${id}.mp4`),
   poster: photo(`${id}.mp4/ik-thumbnail.jpg?tr=so-8,w-640`),
   caption,
@@ -16,8 +17,46 @@ const video = (id: string, caption: string) => ({
 
 // Captions say only what the footage shows.
 const videos = [
-  video("video6219997081453470100", "Breaking up an old tiled floor"),
-  video("video6305415180582919045", "Cutting concrete"),
+  {
+    id: "6b249b64f3a17cdfed930e0f",
+    ratio: "119 / 160",
+    caption: "Trimming back a hedge",
+  },
+  {
+    id: "6b249b64a6e648b41c11ab06",
+    ratio: "9 / 16",
+    caption: "Pressure washing paving beside a stone wall",
+  },
+  {
+    id: "6b249b64a6e648b41c11ab04",
+    ratio: "3 / 4",
+    caption: "Painting the carport frame",
+  },
+  {
+    id: "6b249b64f3a17cdfed930e0d",
+    ratio: "9 / 16",
+    caption: "Edging the grass along the kerb",
+  },
+  {
+    id: "6b249b64f3a17cdfed930e0e",
+    ratio: "479 / 640",
+    caption: "Clearing weeds out of the paving",
+  },
+  {
+    id: "6b249b64f3a17cdfed930e0b",
+    ratio: "479 / 640",
+    caption: "Old wall tiles coming off",
+  },
+  {
+    id: "6b249b64f3a17cdfed930e0c",
+    ratio: "9 / 16",
+    caption: "Fresh tiles on the wall",
+  },
+];
+
+const legacyVideos = [
+  legacyVideo("video6219997081453470100", "Breaking up an old tiled floor"),
+  legacyVideo("video6305415180582919045", "Cutting concrete"),
 ];
 
 const kitchen = (id: string, stage: "Before" | "After") => ({
@@ -51,129 +90,150 @@ const renovations = [
   floor("6257921321014595432"),
 ];
 
-const pageDescription = `Bathroom strip outs, kitchen removal, floor and tile removal, light demolition and floor grinding across Perth. Free quotes. Call or text ${SITE.phone}.`;
+const pageDescription = `Property maintenance across Perth: handyman jobs, end-of-lease cleaning, painting, garden maintenance, renovations, strip outs and non-structural demolition. Free quotes. Call or text ${SITE.phone}.`;
 
 const inlineLink =
-  "rounded font-semibold text-primary underline decoration-primary/30 underline-offset-4 hover:text-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+  "font-semibold text-ink underline decoration-sand underline-offset-4 transition-colors hover:text-sand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sand";
 ---
 
 <Layout
-  title={`Strip Out & Removal Services Perth | ${SITE.name}`}
+  title={`Property Maintenance Services Perth | ${SITE.name}`}
   description={pageDescription}>
-  <section class="bg-surface-alt py-14 sm:py-28" aria-labelledby="services-heading">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="mx-auto max-w-2xl text-center">
-        <h1
-          id="services-heading"
-          class="text-4xl font-bold tracking-tight text-balance text-ink sm:text-5xl">
-          Strip Out&nbsp;&amp; Removal Services in Perth
-        </h1>
-        <p class="mt-4 text-lg leading-8 text-text-body">
-          Everything that has to come out before the new work goes in. Pick a
-          job to see what's involved.
-        </p>
-      </div>
-      <div class="mx-auto mt-12 max-w-2xl lg:max-w-none">
-        <ServiceCards headingTag="h2" />
-      </div>
-      <p class="mt-4 text-center text-base leading-7 text-text-body">
-        Not sure which one?{" "}
-        <a href={`tel:${SITE.phoneTel}`} class={inlineLink}>Call</a>{" "}
-        or{" "}
-        <a href={smsHref(quoteText())} class={inlineLink}>text</a>{" "}
-        {SITE.phone} and tell us what's coming out.
+  <section
+    class="px-[clamp(20px,4.5vw,64px)] pb-[clamp(56px,8vh,96px)] pt-32 sm:pt-36"
+    aria-labelledby="services-heading">
+    <div class="mx-auto max-w-[1080px]">
+      <h1
+        id="services-heading"
+        class="rv max-w-[20ch] font-serif text-[clamp(34px,5vw,60px)] leading-[1.1] text-ink">
+        Property maintenance &amp; renovation services in Perth
+      </h1>
+      <p class="rv mt-6 max-w-[56ch] text-lg leading-8 text-mut">
+        Everything a house needs to stay in order, from the handyman list to a
+        full renovation. Pick a job to see what's involved, or call and tell us
+        what's going on.
       </p>
     </div>
   </section>
 
-  <section class="bg-bg-base py-20 sm:py-28" aria-labelledby="pergola">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
-        <div class="max-w-xl">
-          <h2
-            id="pergola"
-            class="text-3xl font-bold tracking-tight text-balance text-ink sm:text-4xl">
-            Pergola down. Garden untouched.
-          </h2>
-          <p class="mt-4 text-lg leading-8 text-text-body">
-            We take out what's going and leave what's staying. The fence,
-            paving and garden bed stayed as they were.
-          </p>
-          <a
-            href="/services/non-structural-demolition/"
-            class="group mt-8 inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-semibold text-primary transition-colors hover:text-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
-            See {nb("non-structural")} demolition
-            <ArrowRight
-              class="h-4 w-4 transition-transform duration-300 motion-safe:group-hover:translate-x-1"
-              aria-hidden="true"
+  <section
+    class="px-[clamp(20px,4.5vw,64px)] pb-[clamp(56px,8vh,96px)]"
+    aria-label="All services">
+    <div class="mx-auto max-w-[1240px]">
+      <ServiceCards headingTag="h2" />
+      <p class="rv mt-8 text-center text-base leading-7 text-mut">
+        Not sure which one?{" "}
+        <a href={`tel:${SITE.phoneTel}`} class={inlineLink}>Call</a> or{" "}
+        <a href={smsHref(quoteText())} class={inlineLink}>text</a>{" "}
+        {SITE.phone} and tell us what's going on.
+      </p>
+    </div>
+  </section>
+
+  <section
+    class="px-[clamp(20px,4.5vw,64px)] py-[clamp(72px,11vh,132px)]"
+    aria-labelledby="in-action">
+    <div class="mx-auto max-w-[1240px]">
+      <h2
+        id="in-action"
+        class="rv font-serif text-[clamp(24px,3vw,38px)] leading-[1.2] text-ink">
+        See our work in action
+      </h2>
+      <p class="rv mb-10 mt-2 max-w-[56ch] text-base leading-7 text-mut">
+        Real footage from recent jobs around Perth: trimming, edging, pressure
+        washing, painting, tiling and strip outs.
+      </p>
+      <div class="columns-2 gap-3 sm:columns-3 lg:columns-4 [&>*]:mb-3">
+        {
+          videos.map((v) => (
+            <VideoEmbed
+              id={v.id}
+              ratio={v.ratio}
+              caption={v.caption}
+              class="rv break-inside-avoid"
             />
-          </a>
-        </div>
-        <StripReveal
-          reveal={pergolaReveal}
-          caption="Pergola down and gone"
-          class="mx-auto w-full max-w-sm"
-        />
+          ))
+        }
+        {
+          legacyVideos.map((v) => (
+            <VideoEmbed
+              src={v.src}
+              poster={v.poster}
+              ratio="9 / 16"
+              caption={v.caption}
+              class="rv break-inside-avoid"
+            />
+          ))
+        }
       </div>
     </div>
   </section>
 
-  <div class="h-px w-full bg-border"></div>
-
-  <section class="bg-bg-base py-20 sm:py-28" aria-labelledby="in-action">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="mx-auto max-w-2xl text-center">
+  <section
+    class="bg-wash px-[clamp(20px,4.5vw,64px)] py-[clamp(72px,11vh,132px)]"
+    aria-labelledby="pergola">
+    <div
+      class="mx-auto grid max-w-[1080px] grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
+      <div class="rv">
+        <span class="block h-px w-14 bg-sand" aria-hidden="true"></span>
         <h2
-          id="in-action"
-          class="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-          See our work in action
+          id="pergola"
+          class="mt-6 max-w-[16ch] font-serif text-[clamp(26px,3.4vw,42px)] leading-[1.22] text-ink">
+          Pergola down. Garden untouched.
         </h2>
-        <p class="mt-4 text-lg leading-8 text-text-body">
-          Real footage from recent jobs across Perth.
+        <p class="mt-5 max-w-[44ch] text-base leading-7 text-mut">
+          The pergola came down without touching the fence, the paving or the
+          garden bed.
         </p>
+        <a
+          href="/services/non-structural-demolition/"
+          class="group mt-8 inline-flex min-h-11 items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-ink transition-colors hover:text-sand">
+          See {nb("non-structural")} demolition
+          <ArrowRight
+            class="h-4 w-4 transition-transform duration-300 motion-safe:group-hover:translate-x-1"
+            aria-hidden="true"
+          />
+        </a>
       </div>
-      <ul class="mx-auto mt-12 grid max-w-3xl grid-cols-2 gap-3 sm:gap-8">
-        {
-          videos.map((v) => (
-            <li>
-              <figure class="overflow-hidden rounded-2xl bg-surface shadow-lg ring-1 ring-border">
-                <video
-                  src={v.src}
-                  poster={v.poster}
-                  aria-label={v.caption}
-                  class="block aspect-[9/16] w-full bg-ink object-cover"
-                  controls
-                  playsinline
-                  preload="none"
-                />
-                <figcaption class="px-3 py-3 text-sm font-semibold text-ink sm:px-5">
-                  {v.caption}
-                </figcaption>
-              </figure>
-            </li>
-          ))
-        }
-      </ul>
+      <StripReveal
+        reveal={pergolaReveal}
+        caption="Pergola down and gone"
+        class="mx-auto w-full max-w-sm"
+      />
     </div>
   </section>
 
   <section
     id="renovations"
-    class="scroll-mt-20 bg-surface-alt py-16 sm:py-24"
+    class="scroll-mt-20 px-[clamp(20px,4.5vw,64px)] py-[clamp(72px,11vh,132px)]"
     aria-labelledby="renovations-heading">
-    <div class="mx-auto mb-10 max-w-7xl px-6 text-center sm:mb-16 lg:px-8">
-      <h2
-        id="renovations-heading"
-        class="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-        Renovations
-      </h2>
-      <p class="mt-4 text-lg leading-8 text-text-body">
-        Kitchens and floors we've renovated around Perth
-      </p>
+    <div class="mx-auto mb-10 max-w-[1080px] sm:mb-14">
+      <div class="rv flex flex-wrap items-end justify-between gap-6">
+        <div>
+          <h2
+            id="renovations-heading"
+            class="font-serif text-[clamp(24px,3vw,38px)] leading-[1.2] text-ink">
+            Renovations &amp; refreshes
+          </h2>
+          <p class="mt-2 max-w-[52ch] text-base leading-7 text-mut">
+            Kitchens and floors we've renovated around Perth, from a refresh to
+            a full reno.
+          </p>
+        </div>
+        <a
+          href="/services/renovations/"
+          class="group inline-flex min-h-11 items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-ink transition-colors hover:text-sand">
+          See renovation services
+          <ArrowRight
+            class="h-4 w-4 transition-transform duration-300 motion-safe:group-hover:translate-x-1"
+            aria-hidden="true"
+          />
+        </a>
+      </div>
     </div>
 
     <div
-      class="swiper renovations-swiper h-[70vh] min-h-[400px] w-full shadow-2xl sm:h-[80vh] lg:h-[85vh] lg:w-3xl lg:rounded-xl">
+      class="swiper renovations-swiper mx-auto h-[70vh] min-h-[400px] w-full ring-1 ring-rule sm:h-[80vh] lg:h-[85vh] lg:max-w-5xl">
       <div class="swiper-wrapper">
         {
           renovations.map((renovation) => (
@@ -185,7 +245,7 @@ const inlineLink =
                 loading="lazy"
                 decoding="async"
               />
-              <span class="slide-tag absolute left-4 top-4 rounded-full bg-ink/75 px-3 py-1 text-sm font-semibold text-white">
+              <span class="slide-tag absolute left-4 top-4 bg-ink/80 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-bone">
                 {renovation.category}
               </span>
             </div>
@@ -197,7 +257,7 @@ const inlineLink =
       <div class="swiper-pagination"></div>
       <button
         type="button"
-        class="slideshow-toggle group absolute bottom-4 left-4 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full bg-ink/75 text-white transition-colors hover:bg-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        class="slideshow-toggle group absolute bottom-4 left-4 z-10 inline-flex h-11 w-11 items-center justify-center bg-ink/80 text-bone transition-colors hover:bg-sand-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sand"
         aria-label="Pause slideshow"
         hidden>
         <Pause class="h-4 w-4 group-data-[paused=true]:hidden" aria-hidden="true" />
@@ -211,12 +271,12 @@ const inlineLink =
 
   <HowItWorks />
 
-  <QuoteCta heading="Got a job that needs stripping out?" />
+  <QuoteCta heading="Got a job around the house?" />
 </Layout>
 
 <style is:global>
   .renovations-swiper .swiper-slide {
-    background-color: #111827;
+    background-color: var(--color-ink);
     overflow: hidden;
   }
 
@@ -224,10 +284,9 @@ const inlineLink =
   .renovations-swiper .swiper-button-next {
     width: 44px;
     height: 44px;
-    background: rgba(15, 23, 42, 0.55);
+    background: rgb(15 23 42 / 0.6);
     backdrop-filter: blur(8px);
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    border-radius: 9999px;
+    border: 1px solid rgb(250 250 250 / 0.35);
     color: white !important;
     transition:
       background 0.3s ease,
@@ -240,7 +299,7 @@ const inlineLink =
   }
   .renovations-swiper .swiper-button-prev:hover,
   .renovations-swiper .swiper-button-next:hover {
-    background: rgba(15, 23, 42, 0.8);
+    background: rgb(146 64 14 / 0.9);
   }
   .renovations-swiper .swiper-button-prev:active,
   .renovations-swiper .swiper-button-next:active {
@@ -269,11 +328,11 @@ const inlineLink =
     bottom: 16px;
     width: auto;
     padding: 4px 12px;
-    border-radius: 9999px;
-    background: rgba(15, 23, 42, 0.75);
-    color: white;
-    font-size: 14px;
-    font-weight: 600;
+    background: rgb(15 23 42 / 0.8);
+    color: var(--color-bone);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
   }
 
   /* Cinematic effect kenburns */

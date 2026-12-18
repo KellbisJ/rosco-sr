@@ -17,7 +17,7 @@ export const smsHref = (body = "") =>
   `sms:${SITE.phoneTel}${body ? `?&body=${encodeURIComponent(body)}` : ""}`;
 
 export const quoteText = (what = "") =>
-  `Hi, I'd like a free quote${what ? ` for ${what}` : ""}. What's coming out: `;
+  `Hi, I'd like a free quote${what ? ` for ${what}` : ""}. What needs doing: `;
 
 // Display only: keeps "Non-Structural" from breaking at the hyphen.
 // Titles, meta and JSON-LD keep the plain hyphen for search.

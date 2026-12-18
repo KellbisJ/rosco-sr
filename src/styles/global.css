@@ -1,32 +1,65 @@
+/* ROSCO S&R design tokens, base type, and the shared motion grammar.
+   Every colour in the site comes from the @theme block below — no hex
+   values in components. */
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Prata";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/prata-400-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Hanken Grotesk";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/hanken-grotesk-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Hanken Grotesk";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/hanken-grotesk-latin-ext.woff2") format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
 @theme {
-  /* Backgrounds & Surfaces */
-  --color-bg-base: #fafafa; /* Main page background */
-  --color-surface: #ffffff; /* Cards, nav, footer */
-  --color-surface-alt: #f4f4f5; /* Section alternates */
+  /* The Clean Slate: Deep Ocean Blue acts, Warm Sand accompanies, a cool
+     off-white stage carries the content. */
+  --font-serif: "Prata", Georgia, serif;
+  --font-sans: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
 
-  /* Text & Readability */
-  --color-ink: #0f172a; /* Headings, strongest statements */
-  --color-text-primary: #0f172a; /* Headings, active states */
-  --color-text-secondary: #475569; /* Subtitles, captions */
-  --color-text-body: #1e293b; /* Main content text */
-  --color-text-subtitle: #334155; /* Secondary text, descriptions */
-  --color-text-muted: #94a3b8; /* Placeholders, subtle captions */
-
-  /* Primary Actions (Deep Ocean Blue) */
-  --color-primary: #0c4a6e; /* Buttons, active states */
-  --color-primary-hover: #083344; /* Hover states */
-  --color-primary-light: #e0f2fe; /* Badges, subtle highlights */
-
-  /* Secondary Accents (Warm Sand) */
-  --color-secondary: #b45309; /* Secondary CTAs, warnings */
-  --color-secondary-hover: #92400e; /* Hover states */
-  --color-secondary-light: #fef3c7; /* Secondary highlights */
-
-  /* Borders & Dividers */
-  --color-border: #e4e4e7; /* Standard dividers, inputs */
-  --color-border-strong: #d4d4d8; /* Focus rings, strong outlines */
+  --color-bone: #fafafa; /* Page ground */
+  --color-wash: #f4f4f5; /* Section alternate */
+  --color-paper: #ffffff; /* Raised surfaces — header solid, figures */
+  --color-ink: #0f172a; /* Headings, footer */
+  --color-ink-2: #1e293b; /* Body copy */
+  --color-mut: #475569; /* Captions, supporting text */
+  --color-mut-2: #475569; /* Labels, table headers */
+  --color-sand: #b45309; /* Warm Sand — rules, focus, hover, blade */
+  --color-sand-deep: #92400e; /* Pressed Warm Sand */
+  --color-ocean: #0c4a6e; /* Deep Ocean Blue — action and the work band */
+  --color-ocean-deep: #083344; /* Pressed Deep Ocean Blue */
+  --color-ocean-light: #e0f2fe; /* Hover wash on outline actions */
+  --color-sand-light: #fef3c7; /* Hover wash on Warm Sand marks */
+  --color-rule: rgb(15 23 42 / 0.14);
+  --color-rule-strong: rgb(15 23 42 / 0.32);
+  --color-rule-light: rgb(250 250 250 / 0.22);
+  --color-rule-light-strong: rgb(250 250 250 / 0.45);
 }
 
 /* Continuity: pages crossfade instead of flashing; the header stays put. */
@@ -57,22 +90,33 @@
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-bone);
+  }
+
   body {
-    background-color: var(--color-bg-base);
-    color: var(--color-text-primary);
-    font-family:
-      system-ui,
-      -apple-system,
-      sans-serif;
-    line-height: 1.5;
+    background-color: var(--color-bone);
+    color: var(--color-ink-2);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.65;
     -webkit-font-smoothing: antialiased;
+    overflow-wrap: break-word;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    text-wrap: balance;
+    color: var(--color-ink);
   }
 
   /* Long words (or "Non‑Structural" with its non-breaking hyphen) break
      rather than push the page sideways at large text sizes. */
-  body {
-    overflow-wrap: break-word;
-  }
   h1,
   h2,
   h3,
@@ -81,20 +125,118 @@
   }
 
   ::selection {
-    background-color: var(--color-primary-light);
-    color: var(--color-ink);
+    background-color: var(--color-ocean-light);
+    color: var(--color-ocean);
   }
 
-  /* Reduced motion: no keyframe movement (hero drift, Ken Burns). Colour and
-     opacity transitions stay so feedback still reads; hover and press
-     transforms are motion-safe in the markup. */
+  :focus-visible {
+    outline: 2px solid var(--color-sand);
+    outline-offset: 3px;
+  }
+
+  img,
+  video {
+    max-width: 100%;
+  }
+
+  /* Reduced motion: no keyframe movement, no reveals, no parallax. Colour and
+     opacity transitions stay so feedback still reads. */
   @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
     *,
     *::before,
     *::after {
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
-      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
     }
   }
+}
+
+/* Scroll reveals — one grammar for the whole page: rise 24px and fade,
+   cubic-bezier(.16,1,.3,1), 70ms stagger inside a group. Only armed when JS
+   is present; without it everything is simply visible. */
+@media (prefers-reduced-motion: no-preference) {
+  html.js .rv {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: var(--rv-delay, 0ms);
+  }
+  html.js .rv.shown {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* The hero settle: the photograph comes to rest from 1.1 scale. */
+@keyframes settle {
+  from {
+    transform: scale(1.1);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* Masked lines: each line rises out of its own clip box. */
+@keyframes rise {
+  from {
+    transform: translateY(110%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.hero-img {
+  animation: settle 2.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+.hero-line > span {
+  display: block;
+  animation: rise 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.hero-line:nth-child(2) > span {
+  animation-delay: 0.12s;
+}
+.hero-line:nth-child(3) > span {
+  animation-delay: 0.24s;
+}
+
+/* Scroll-driven parallax for the full-bleed band; static where unsupported. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .band-parallax {
+      animation: band-drift linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+    @keyframes band-drift {
+      from {
+        transform: translateY(-5%) scale(1.08);
+      }
+      to {
+        transform: translateY(5%) scale(1.08);
+      }
+    }
+  }
+}
+
+/* The spec table rows tint sand when the pointer is on them. */
+.spec-row {
+  transition: background-color 0.25s ease;
+}
+.spec-row:hover {
+  background-color: var(--color-sand-light);
 }

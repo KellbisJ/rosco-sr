@@ -1,5 +1,5 @@
 ---
-// The signature moment: an amber blade sweeps across the before photo and
+// The signature moment: a sand blade sweeps across the before photo and
 // strips it back to the after, once, when the photo comes into view.
 // Before/After buttons replay it. Starts on "before" (already visible);
 // without JS, a <noscript> rule in Layout shows the after only.
@@ -23,14 +23,14 @@ const captionId = `strip-${hash}`;
 const loading = eager ? "eager" : "lazy";
 
 const tag =
-  "pointer-events-none absolute left-3 top-3 rounded-full bg-ink/75 px-3 py-1 text-xs font-semibold text-white";
+  "pointer-events-none absolute left-3 top-3 bg-ink/80 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-bone";
 const button =
-  "min-h-11 flex-1 rounded-full px-2 text-sm font-semibold sm:flex-none sm:px-3 text-text-subtitle transition-colors duration-150 hover:text-primary aria-pressed:bg-primary aria-pressed:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+  "min-h-11 flex-1 px-3 text-[11px] font-bold uppercase tracking-[0.16em] text-mut transition-colors duration-150 hover:text-sand aria-pressed:bg-ink aria-pressed:text-bone focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sand sm:flex-none";
 ---
 
 <figure
   class:list={[
-    "strip-reveal overflow-hidden rounded-2xl bg-surface shadow-lg ring-1 ring-border",
+    "strip-reveal overflow-hidden bg-paper ring-1 ring-rule",
     className,
   ]}
   data-strip
@@ -38,7 +38,7 @@ const button =
   data-delay={delay}
   aria-labelledby={captionId}>
   <div
-    class="relative overflow-hidden bg-surface-alt"
+    class="relative overflow-hidden bg-wash"
     style={`aspect-ratio: ${reveal.width} / ${reveal.height}`}>
     <img
       src={reveal.after}
@@ -66,10 +66,10 @@ const button =
     <span class="sr-blade" aria-hidden="true"></span>
   </div>
   <figcaption
-    class="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 px-3 py-3 sm:px-5">
-    <span id={captionId} class="text-sm text-text-secondary">{caption}</span>
+    class="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 border-t border-rule px-4 py-3">
+    <span id={captionId} class="text-sm text-mut">{caption}</span>
     <span
-      class="sr-controls flex w-full rounded-full bg-surface-alt p-1 sm:inline-flex sm:w-auto"
+      class="sr-controls flex w-full border border-rule sm:inline-flex sm:w-auto"
       role="group"
       aria-label="Compare before and after">
       <button type="button" data-show="before" aria-pressed="true" class={button}>
@@ -87,7 +87,7 @@ const button =
     clip-path: inset(0 0 0 100%);
   }
 
-  /* The blade: a straight amber edge, like a scraper leaving a clean line. */
+  /* The blade: a straight sand edge, like a scraper leaving a clean line. */
   .sr-blade {
     position: absolute;
     inset: 0;
@@ -100,7 +100,7 @@ const button =
     inset-block: 0;
     left: -1px;
     width: 2px;
-    background: var(--color-secondary);
+    background: var(--color-sand);
     box-shadow: 6px 0 16px -2px rgb(15 23 42 / 0.45);
   }
 </style>

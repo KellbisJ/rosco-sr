@@ -6,53 +6,55 @@ import { SITE, quoteText, smsHref } from "../site";
 
 const formUrl = "https://airtable.com/appYhEd6T6ITLN80w/paguCaYXO2AOT1gEv/form";
 const inlineLink =
-  "rounded font-semibold text-primary underline decoration-primary/30 underline-offset-4 hover:text-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+  "font-semibold text-ink underline decoration-sand underline-offset-4 transition-colors hover:text-sand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sand";
 ---
 
 <Layout
   title={`Get a Free Quote | ${SITE.name}, Perth`}
-  description={`Free quotes for strip outs, removals and renovations in Perth. Call or text ${SITE.phone}, email, or send the details online.`}>
-  <section class="bg-surface-alt py-12 sm:py-24" aria-labelledby="quote-heading">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+  description={`Free quotes for property maintenance, handyman jobs, end-of-lease cleaning, renovations, strip outs and non-structural demolition in Perth. Call or text ${SITE.phone}, email, or send the details online.`}>
+  <section
+    class="px-[clamp(20px,4.5vw,64px)] pb-[clamp(56px,8vh,96px)] pt-32 sm:pt-36"
+    aria-labelledby="quote-heading">
+    <div class="mx-auto max-w-[1080px]">
       <div class="mx-auto max-w-2xl text-center">
         <h1
           id="quote-heading"
-          class="text-4xl font-bold tracking-tight text-ink sm:text-5xl">
+          class="text-[clamp(34px,4.6vw,56px)] leading-[1.1] text-ink">
           Get a Free Quote in Perth
         </h1>
         <p
-          class="mt-4 inline-flex items-center gap-2 rounded-full bg-primary-light px-4 py-1.5 text-sm font-medium text-primary">
+          class="mt-4 inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-sand">
           <MapPin class="h-4 w-4" aria-hidden="true" />
           Based in Perth, WA
         </p>
-        <p class="mt-4 text-lg leading-8 text-text-body">
-          Hard yakka! <span aria-hidden="true">🛠️</span> Tell us what's coming
-          out and when. We'll come back with a free, straight quote.
+        <p class="mt-4 text-lg leading-8 text-mut">
+          Tell us what's going on and when. We'll come back with a free,
+          straight quote.
         </p>
       </div>
 
       <div class="mx-auto mt-10 max-w-md">
-        <div class="rounded-2xl bg-surface p-5 ring-1 ring-border sm:p-8">
-          <h2 class="text-center text-lg font-semibold text-ink">
+        <div class="border border-rule bg-paper p-5 sm:p-8">
+          <h2 class="text-center font-serif text-xl text-ink">
             Quickest: call or text
           </h2>
           <div class="mt-6 space-y-3">
             <a
               href={`tel:${SITE.phoneTel}`}
-              class="flex min-h-14 w-full flex-wrap items-center justify-center gap-x-3 gap-y-1 rounded-xl bg-primary px-6 py-3 text-center text-white shadow-lg shadow-primary/25 transition-all duration-300 hover:bg-primary-hover active:duration-100 motion-safe:active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+              class="flex min-h-14 w-full flex-wrap items-center justify-center gap-x-3 gap-y-1 bg-ocean px-6 py-3 text-center text-bone transition-colors duration-300 hover:bg-ocean-deep active:duration-100 motion-safe:active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sand">
               <Phone class="h-5 w-5" aria-hidden="true" />
-              <span class="text-sm font-semibold">Call</span>
-              <span class="text-lg font-bold">{SITE.phone}</span>
+              <span class="text-[11px] font-bold uppercase tracking-[0.2em]">Call</span>
+              <span class="text-lg font-bold tracking-normal">{SITE.phone}</span>
             </a>
             <a
               href={smsHref(quoteText())}
-              class="flex min-h-14 w-full items-center justify-center gap-3 rounded-xl bg-surface px-6 py-3 text-primary ring-1 ring-primary/30 transition-all duration-150 hover:bg-primary-light hover:ring-primary motion-safe:active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+              class="flex min-h-14 w-full items-center justify-center gap-3 border border-ocean/40 bg-transparent px-6 py-3 text-ocean transition-colors duration-150 hover:border-ocean hover:bg-ocean-light motion-safe:active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sand">
               <MessageSquareText class="h-5 w-5" aria-hidden="true" />
-              <span class="text-sm font-semibold">Text us</span>
+              <span class="text-[11px] font-bold uppercase tracking-[0.2em]">Text us</span>
             </a>
           </div>
-          <p class="mt-5 text-center text-sm leading-6 text-text-subtitle">
-            <Mail class="mr-1 inline h-4 w-4 align-[-2px] text-primary" aria-hidden="true" />
+          <p class="mt-5 text-center text-sm leading-6 text-mut">
+            <Mail class="mr-1 inline h-4 w-4 align-[-2px] text-sand" aria-hidden="true" />
             Or email{" "}
             <a
               href={`mailto:${SITE.email}?subject=${encodeURIComponent("Quote request")}`}
@@ -60,8 +62,10 @@ const inlineLink =
               {SITE.email}
             </a>
           </p>
-          <div class="mt-6 border-t border-border pt-6">
-            <h2 class="text-sm font-semibold text-ink">What happens next</h2>
+          <div class="mt-6 border-t border-rule pt-6">
+            <h2 class="text-[11px] font-bold uppercase tracking-[0.2em] text-mut-2">
+              What happens next
+            </h2>
             <div class="mt-4">
               <HowItWorks compact />
             </div>
@@ -73,25 +77,25 @@ const inlineLink =
 
   <section
     id="quote-form"
-    class="scroll-mt-20 bg-bg-base py-16 sm:py-24"
+    class="scroll-mt-20 bg-wash px-[clamp(20px,4.5vw,64px)] py-16 sm:py-24"
     aria-labelledby="form-heading">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-[1080px]">
       <div class="mx-auto max-w-2xl text-center">
         <h2
           id="form-heading"
-          class="text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+          class="font-serif text-[clamp(24px,3vw,38px)] leading-[1.2] text-ink">
           Rather type it out?
         </h2>
-        <p class="mt-3 text-base leading-7 text-text-body">
+        <p class="mt-3 text-base leading-7 text-mut">
           Send the details online and we'll get back to you.
         </p>
       </div>
       <div class="mx-auto mt-10 max-w-2xl">
-        <div class="relative overflow-hidden rounded-2xl bg-surface ring-1 ring-border">
+        <div class="relative overflow-hidden border border-rule bg-paper">
           <!-- Sits behind the iframe; Airtable's opaque form paints over it once
                it renders, and it stays visible if the form is blocked. -->
-          <p class="absolute inset-x-0 top-10 text-center text-sm text-text-secondary">
-            Loading the form…
+          <p class="absolute inset-x-0 top-10 text-center text-sm text-mut">
+            Loading the form...
           </p>
           <iframe
             class="airtable-embed relative block h-[1640px] w-full sm:h-[1500px]"
@@ -101,7 +105,7 @@ const inlineLink =
             title="Free quote request form">
           </iframe>
         </div>
-        <p class="mt-4 text-center text-sm leading-6 text-text-subtitle">
+        <p class="mt-4 text-center text-sm leading-6 text-mut">
           Form not loading?{" "}
           <a href={formUrl} target="_blank" rel="noopener noreferrer" class={inlineLink}>
             Open it in a new tab
@@ -112,51 +116,4 @@ const inlineLink =
       </div>
     </div>
   </section>
-
-      <!-- Instagram and FB-->
-
-      <!-- <div
-        class="mx-auto mt-12 grid max-w-2xl grid-cols-1 gap-6 sm:grid-cols-2">
-        <a
-          href="https://www.instagram.com/rosco.sr"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="group flex flex-col items-center gap-3 rounded-2xl bg-surface p-8 shadow-sm ring-1 ring-border transition-all duration-300 hover:shadow-md hover:-translate-y-0.5">
-          <div
-            class="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-purple-500 via-pink-500 to-orange-400 text-white shadow-lg">
-            <svg class="h-7 w-7" fill="currentColor" viewBox="0 0 24 24">
-              <path
-                d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z">
-              </path>
-            </svg>
-          </div>
-          <h3 class="text-lg font-semibold text-primary">Instagram</h3>
-          <p class="text-sm text-subtitle">Follow our latest work</p>
-          <span
-            class="mt-1 text-sm font-medium text-primary opacity-0 transition-opacity group-hover:opacity-100">
-            @rosco.sr →
-          </span>
-        </a>
-
-        <a
-          href="https://www.facebook.com/rosco.sr"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="group flex flex-col items-center gap-3 rounded-2xl bg-surface p-8 shadow-sm ring-1 ring-border transition-all duration-300 hover:shadow-md hover:-translate-y-0.5">
-          <div
-            class="flex h-14 w-14 items-center justify-center rounded-full bg-blue-600 text-white shadow-lg">
-            <svg class="h-7 w-7" fill="currentColor" viewBox="0 0 24 24">
-              <path
-                d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z">
-              </path>
-            </svg>
-          </div>
-          <h3 class="text-lg font-semibold text-primary">Facebook</h3>
-          <p class="text-sm text-subtitle">Connect with us</p>
-          <span
-            class="mt-1 text-sm font-medium text-primary opacity-0 transition-opacity group-hover:opacity-100">
-            @rosco.sr →
-          </span>
-        </a>
-      </div> -->
 </Layout>

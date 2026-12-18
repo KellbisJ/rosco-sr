@@ -1,0 +1,71 @@
+---
+// The spec sheet: every service in one ruled table, the way a price list
+// reads. Rows with a page link through; the rest are handled by phone.
+import { ArrowUpRight } from "@lucide/astro";
+import { serviceRows, type ServiceRow } from "../data/services";
+
+interface Props {
+  rows?: ServiceRow[];
+  class?: string;
+}
+
+const { rows = serviceRows, class: className = "" } = Astro.props;
+
+const th =
+  "pb-3 text-left text-[11px] font-bold uppercase tracking-[0.2em] text-mut-2";
+const td = "border-t border-rule py-4 align-top";
+---
+
+<div class:list={["w-full overflow-x-hidden", className]}>
+  <table class="w-full border-collapse text-left">
+    <thead>
+      <tr>
+        <th scope="col" class={th}>Work</th>
+        <th scope="col" class:list={[th, "hidden pl-6 md:table-cell"]}>
+          What it covers
+        </th>
+        <th scope="col" class:list={[th, "hidden text-right md:table-cell"]}>
+          Who it's for
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        rows.map((row) => (
+          <tr class="spec-row rv">
+            <td class:list={[td, "pr-4"]}>
+              {row.href ? (
+                <a
+                  href={row.href}
+                  class="group inline-flex items-baseline gap-1.5 text-[17px] font-semibold leading-6 text-ink transition-colors hover:text-sand">
+                  {row.name}
+                  <ArrowUpRight
+                    class="h-4 w-4 shrink-0 text-sand transition-transform duration-300 motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
+                </a>
+              ) : (
+                <span class="text-[17px] font-semibold leading-6 text-ink">
+                  {row.name}
+                </span>
+              )}
+              <span class="mt-1 block max-w-md text-sm leading-6 text-mut md:hidden">
+                {row.covers}
+              </span>
+            </td>
+            <td class:list={[td, "hidden pl-6 text-[15px] leading-6 text-mut md:table-cell"]}>
+              {row.covers}
+            </td>
+            <td
+              class:list={[
+                td,
+                "hidden whitespace-nowrap text-right text-sm text-mut md:table-cell",
+              ]}>
+              {row.who}
+            </td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>

@@ -2,69 +2,91 @@
 import { Menu, Phone, X } from "@lucide/astro";
 import { SITE, quoteText, smsHref } from "../site";
 
-const navLinks = [
-  { label: "Home", href: "/" },
+const navLeft = [
   { label: "Services", href: "/services/" },
+  { label: "Renovations", href: "/services/renovations/" },
+  { label: "Our work", href: "/#work" },
+];
+const navRight = [
+  { label: "Property managers", href: "/property-managers/" },
   { label: "About", href: "/about/" },
   { label: "Contact", href: "/contact/" },
 ];
 
-const logo = SITE.logo;
-
-// Marked at build time, so it works without JS.
 const here = Astro.url.pathname;
+const isHome = here === "/";
 const isActive = (href: string) =>
-  href === "/" ? here === "/" : here.startsWith(href);
-const navClass = (href: string) =>
-  isActive(href) ? "font-semibold text-primary" : "text-secondary";
+  href === "/" ? here === "/" : href.startsWith("/") && !href.includes("#") && here.startsWith(href);
+
+const mobileLinks = [...navLeft, ...navRight];
 ---
 
 <header
-  class="sticky top-0 z-50 w-full border-b bg-surface/80 backdrop-blur-sm border-border [view-transition-name:site-header]">
-  <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-y-1 px-2 py-2 sm:px-4">
-    <a
-      href="/"
-      class="inline-flex min-h-11 shrink-0 items-center leading-none rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-      aria-label={`${SITE.name} home`}>
-      <img
-        src={logo}
-        alt={`${SITE.name} - Strip Outs & Removals Perth`}
-        width="848"
-        height="249"
-        class="h-9 w-auto object-contain min-[380px]:h-10 sm:h-12" />
-    </a>
-    <nav class="hidden md:flex items-center gap-8" aria-label="Main navigation">
+  id="site-bar"
+  data-home={isHome ? "true" : "false"}
+  class="site-bar fixed inset-x-0 top-0 z-50 [view-transition-name:site-header]">
+  <div
+    class="mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-5 py-3 sm:px-8 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:px-12">
+    <nav class="hidden lg:flex lg:items-center lg:gap-5 xl:gap-7" aria-label="Main navigation">
       {
-        navLinks.map((link) => (
+        navLeft.map((link) => (
           <a
             href={link.href}
             aria-current={isActive(link.href) ? "page" : undefined}
-            class:list={[
-              "inline-flex items-center rounded-md px-1 py-2 text-sm font-medium transition-colors hover:text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
-              navClass(link.href),
-            ]}>
+            class="bar-link whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.16em] transition-colors hover:text-sand xl:text-xs">
             {link.label}
           </a>
         ))
       }
     </nav>
-    <div class="flex items-center gap-1 sm:gap-2">
+
+    <a
+      href="/"
+      class="bar-wordmark group inline-flex min-h-11 shrink-0 flex-col justify-center leading-none transition-colors hover:text-sand lg:items-center lg:text-center"
+      aria-label={`${SITE.name}, property maintenance, Perth`}>
+      <b class="block font-serif text-[19px] font-normal tracking-[0.06em] sm:text-xl">
+        ROSCO S&R
+      </b>
+      <i class="mt-1 block text-[9px] not-italic uppercase tracking-[0.34em] sm:text-[10px]">
+        Property maintenance
+      </i>
+    </a>
+
+    <div class="flex items-center gap-1 sm:gap-2 lg:justify-end">
+      <nav class="hidden lg:flex lg:items-center lg:gap-5 xl:gap-7" aria-label="Secondary navigation">
+        {
+          navRight.map((link) => (
+            <a
+              href={link.href}
+              aria-current={isActive(link.href) ? "page" : undefined}
+              class="bar-link whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.16em] transition-colors hover:text-sand xl:text-xs">
+              {link.label}
+            </a>
+          ))
+        }
+        <a
+          href={`tel:${SITE.phoneTel}`}
+          class="bar-link bar-phone hidden whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors hover:text-sand xl:inline xl:text-xs">
+          {SITE.phone}
+        </a>
+      </nav>
+
       <a
         href={`tel:${SITE.phoneTel}`}
         aria-label={`Call ${SITE.phone}`}
-        class="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-md px-2 text-sm font-semibold text-primary transition-colors hover:text-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+        class="bar-link inline-flex min-h-11 min-w-11 items-center justify-center transition-colors hover:text-sand lg:hidden">
         <Phone class="h-5 w-5" aria-hidden="true" />
-        <span class="hidden lg:inline">{SITE.phone}</span>
       </a>
       <a
         href="/contact/#quote-form"
-        class="min-h-11 inline-flex items-center justify-center rounded-md px-3 py-2 text-sm font-semibold text-white bg-primary transition duration-150 hover:bg-primary-hover motion-safe:active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:px-4">
-        Get a Quote
+        class="bar-quote inline-flex min-h-11 items-center justify-center whitespace-nowrap bg-ocean px-4 text-[11px] font-bold uppercase tracking-[0.16em] text-bone transition-colors hover:bg-ocean-deep sm:px-5">
+        <span class="sm:hidden">Quote</span>
+        <span class="hidden sm:inline">Get a quote</span>
       </a>
       <button
         type="button"
         id="mobile-menu-toggle"
-        class="group md:hidden inline-flex h-11 w-11 items-center justify-center rounded-md text-secondary transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        class="bar-link group inline-flex h-11 w-11 items-center justify-center transition-colors hover:text-sand lg:hidden"
         aria-expanded="false"
         aria-controls="mobile-menu"
         aria-label="Open menu">
@@ -73,21 +95,19 @@ const navClass = (href: string) =>
       </button>
     </div>
   </div>
+
   <div
     id="mobile-menu"
-    class="absolute inset-x-0 top-full z-40 hidden md:hidden bg-surface shadow-lg ring-1 ring-border">
-    <nav class="border-t border-border" aria-label="Mobile navigation">
-      <ul class="divide-y divide-border">
+    class="absolute inset-x-0 top-full z-40 hidden border-b border-rule bg-bone lg:hidden">
+    <nav aria-label="Mobile navigation">
+      <ul class="divide-y divide-rule border-t border-rule">
         {
-          navLinks.map((link) => (
+          mobileLinks.map((link) => (
             <li>
               <a
                 href={link.href}
                 aria-current={isActive(link.href) ? "page" : undefined}
-                class:list={[
-                  "flex min-h-11 items-center px-4 text-sm font-medium transition-colors hover:bg-primary-light/60 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
-                  navClass(link.href),
-                ]}>
+                class="flex min-h-12 items-center px-5 text-xs font-semibold uppercase tracking-[0.16em] text-ink transition-colors hover:bg-sand/8 hover:text-sand sm:px-8">
                 {link.label}
               </a>
             </li>
@@ -96,15 +116,16 @@ const navClass = (href: string) =>
         <li>
           <a
             href={`tel:${SITE.phoneTel}`}
-            class="flex min-h-11 items-center px-4 text-sm font-medium text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
-            Call <span class="ml-1">{SITE.phone}</span>
+            class="flex min-h-12 items-center gap-2 px-5 text-xs font-semibold uppercase tracking-[0.16em] text-sand sm:px-8">
+            <Phone class="h-4 w-4" aria-hidden="true" />
+            Call {SITE.phone}
           </a>
         </li>
         <li>
           <a
             href={smsHref(quoteText())}
-            class="flex min-h-11 items-center px-4 text-sm font-medium text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
-            Text <span class="ml-1">{SITE.phone}</span>
+            class="flex min-h-12 items-center px-5 text-xs font-semibold uppercase tracking-[0.16em] text-sand sm:px-8">
+            Text {SITE.phone}
           </a>
         </li>
       </ul>
@@ -113,7 +134,38 @@ const navClass = (href: string) =>
 </header>
 
 <style is:global>
-  /* The menu fades (and, motion allowing, drops 6px) in; it leaves faster. */
+  /* The bar is solid bone on every page; over the home hero it rides on the
+     photograph and turns solid once the page scrolls. */
+  .site-bar {
+    background-color: var(--color-bone);
+    border-bottom: 1px solid var(--color-rule);
+    transition:
+      background-color 0.35s ease,
+      border-color 0.35s ease;
+  }
+  .site-bar .bar-link {
+    color: var(--color-ink);
+  }
+  .site-bar .bar-wordmark {
+    color: var(--color-ink);
+  }
+  .site-bar .bar-link[aria-current="page"] {
+    color: var(--color-sand);
+  }
+  .site-bar[data-home="true"]:not(.is-solid) {
+    background: linear-gradient(rgb(15 23 42 / 0.78), rgb(15 23 42 / 0) 100%);
+    border-bottom-color: transparent;
+  }
+  .site-bar[data-home="true"]:not(.is-solid) .bar-link,
+  .site-bar[data-home="true"]:not(.is-solid) .bar-wordmark {
+    color: var(--color-bone);
+  }
+  .site-bar[data-home="true"]:not(.is-solid) .bar-link:hover,
+  .site-bar[data-home="true"]:not(.is-solid) .bar-wordmark:hover {
+    color: var(--color-sand);
+  }
+
+  /* The menu fades and drops 6px in; it leaves faster. */
   #mobile-menu {
     transition-property: opacity, display;
     transition-duration: 200ms;
@@ -149,6 +201,13 @@ const navClass = (href: string) =>
   document.addEventListener("touchstart", () => {}, { passive: true });
 
   (() => {
+    const bar = document.getElementById("site-bar");
+    if (bar && bar.dataset.home === "true") {
+      const sync = () => bar.classList.toggle("is-solid", window.scrollY > 60);
+      sync();
+      addEventListener("scroll", sync, { passive: true });
+    }
+
     const toggle = document.getElementById("mobile-menu-toggle");
     const menu = document.getElementById("mobile-menu");
     if (!toggle || !menu) return;

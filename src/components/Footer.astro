@@ -5,9 +5,10 @@ import { services } from "../data/services";
 
 const footerLinks = {
   company: [
-    { label: `About ${SITE.name}`, href: "/about/" },
+    { label: "About", href: "/about/" },
+    { label: "Property managers", href: "/property-managers/" },
     { label: "All services", href: "/services/" },
-    { label: "Kitchen & floor renovations", href: "/services/#renovations" },
+    { label: "Kitchen & floor renovations", href: "/services/renovations/" },
   ],
   services: services.map((s) => ({
     label: nb(s.name),
@@ -20,33 +21,42 @@ const footerLinks = {
     { label: "Get a Free Quote", href: "/contact/#quote-form" },
   ],
 };
+
+const label =
+  "text-[11px] font-bold uppercase tracking-[0.2em] text-bone/70";
+const link =
+  "inline-block py-1 text-sm leading-6 text-bone/80 transition-colors hover:text-sand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sand";
 ---
 
-<footer class="border-t bg-surface py-12 border-border">
-  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+<footer class="bg-ink text-bone">
+  <div
+    class="mx-auto max-w-[1240px] px-[clamp(20px,4.5vw,64px)] pb-10 pt-16 sm:pt-20">
+    <div
+      class="grid grid-cols-1 gap-10 border-b border-rule-light pb-12 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1.2fr_1fr]">
       <div>
-        <p class="text-sm font-semibold uppercase tracking-wider text-text-secondary">
-          {SITE.name}
+        <a
+          href="/"
+          class="font-serif text-xl tracking-[0.06em] text-bone transition-colors hover:text-sand">
+          ROSCO S&R
+        </a>
+        <p class="mt-1.5 text-[10px] uppercase tracking-[0.34em] text-bone/60">
+          Property maintenance
         </p>
-        <p class="mt-4 text-sm leading-6 text-text-secondary">
-          Strip outs, removals, non-structural demolition, and kitchen and floor
-          renovations in Perth, Western Australia.
+        <p class="mt-5 max-w-xs text-sm leading-6 text-bone/70">
+          Property maintenance across Perth for homeowners and property managers.
+          Handyman jobs, end-of-lease cleaning, painting, garden, renovations,
+          strip outs and non-structural demolition.
         </p>
       </div>
       {
         Object.entries(footerLinks).map(([category, links]) => (
           <div>
-            <p class="text-sm font-semibold uppercase tracking-wider text-text-secondary">
-              {category}
-            </p>
-            <ul class="mt-4 space-y-2" aria-label={`${category} links`}>
-              {links.map((link) => (
+            <p class={label}>{category}</p>
+            <ul class="mt-4" aria-label={`${category} links`}>
+              {links.map((l) => (
                 <li>
-                  <a
-                    href={link.href}
-                    class="block break-words max-md:py-3 text-sm text-secondary transition-colors hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
-                    {link.label}
+                  <a href={l.href} class={link}>
+                    {l.label}
                   </a>
                 </li>
               ))}
@@ -55,11 +65,12 @@ const footerLinks = {
         ))
       }
     </div>
-    <div class="mt-12 border-t pt-8 border-border">
-      <p class="text-xs text-center text-text-secondary">
-        &copy; {new Date().getFullYear()} {SITE.name}. All rights reserved. Perth, Western
-        Australia.
+    <div
+      class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 pt-8 text-[11px] uppercase tracking-[0.14em] text-bone/60">
+      <p>
+        &copy; {new Date().getFullYear()} {SITE.name}. Perth, Western Australia.
       </p>
+      <a href="#top" class="transition-colors hover:text-sand">Back to top ↑</a>
     </div>
   </div>
 </footer>

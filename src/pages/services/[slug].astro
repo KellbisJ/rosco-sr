@@ -4,7 +4,8 @@ import CtaButtons from "../../components/CtaButtons.astro";
 import HowItWorks from "../../components/HowItWorks.astro";
 import QuoteCta from "../../components/QuoteCta.astro";
 import StripReveal from "../../components/StripReveal.astro";
-import { Check } from "@lucide/astro";
+import VideoEmbed from "../../components/VideoEmbed.astro";
+import { ArrowRight } from "@lucide/astro";
 import { services, type Service } from "../../data/services";
 import { SITE, nb, optimized } from "../../site";
 
@@ -57,14 +58,14 @@ const schema = [
 ];
 
 const crumbLink =
-  "inline-block rounded py-2 text-secondary transition-colors hover:text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+  "inline-block rounded-sm py-2 text-mut transition-colors hover:text-sand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sand";
 const tag =
-  "pointer-events-none absolute left-3 top-3 rounded-full bg-ink/75 px-3 py-1 text-xs font-semibold text-white";
+  "pointer-events-none absolute left-3 top-3 bg-ink/80 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-bone";
 const pill =
-  "inline-flex min-h-11 items-center rounded-full bg-surface px-5 text-sm font-semibold text-primary ring-1 ring-border transition-colors hover:bg-primary-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+  "inline-flex min-h-11 items-center border border-rule bg-paper px-4 text-[11px] font-bold uppercase tracking-[0.16em] text-ink transition-colors hover:border-sand hover:text-sand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sand";
 // Figures hug the photo's own shape instead of a column-wide grey box.
 const figureFit =
-  "mx-auto w-fit max-w-full overflow-hidden rounded-2xl bg-surface shadow-lg ring-1 ring-border";
+  "mx-auto w-fit max-w-full overflow-hidden bg-paper ring-1 ring-rule";
 ---
 
 <Layout
@@ -73,35 +74,36 @@ const figureFit =
   image={optimized(og.src)}
   imageAlt={og.alt}
   schema={schema}>
-  <section class="bg-bg-base py-10 sm:py-20">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <nav aria-label="Breadcrumb" class="text-sm">
-        <ol class="flex flex-wrap items-center gap-x-2 text-text-secondary">
+  <section
+    class="px-[clamp(20px,4.5vw,64px)] pb-[clamp(56px,8vh,96px)] pt-32 sm:pt-36">
+    <div class="mx-auto max-w-[1080px]">
+      <nav aria-label="Breadcrumb" class="text-xs uppercase tracking-[0.16em]">
+        <ol class="flex flex-wrap items-center gap-x-2 text-mut">
           <li><a href="/" class={crumbLink}>Home</a></li>
-          <li aria-hidden="true">/</li>
+          <li aria-hidden="true" class="text-sand">/</li>
           <li><a href="/services/" class={crumbLink}>Services</a></li>
-          <li aria-hidden="true">/</li>
-          <li aria-current="page" class="py-2 font-medium text-text-subtitle">
+          <li aria-hidden="true" class="text-sand">/</li>
+          <li aria-current="page" class="py-2 font-semibold text-ink">
             {nb(service.name)}
           </li>
         </ol>
       </nav>
       <div
-        class="mt-6 grid grid-cols-1 gap-x-12 gap-y-10 lg:grid-cols-2 lg:items-center">
-        <div class="max-w-xl">
+        class="mt-6 grid grid-cols-1 gap-x-14 gap-y-10 lg:grid-cols-2 lg:items-center">
+        <div class="rv max-w-xl">
           <h1
-            class="text-4xl font-bold tracking-tight text-balance break-words hyphens-auto text-ink sm:text-5xl">
+            class="text-[clamp(34px,4.6vw,56px)] leading-[1.1] break-words hyphens-auto text-ink">
             {nb(service.heading)}
           </h1>
-          <p class="mt-6 text-lg leading-8 text-text-body">{service.lead}</p>
+          <p class="mt-6 text-lg leading-8 text-mut">{service.lead}</p>
           <CtaButtons class="mt-8" service={what} />
         </div>
         {
           pair.length === 2 ? (
-            <figure class="mx-auto w-full max-w-lg overflow-hidden rounded-2xl bg-surface shadow-lg ring-1 ring-border">
-              <div class="grid grid-cols-2 gap-px bg-border">
+            <figure class="rv mx-auto w-full max-w-lg overflow-hidden bg-paper ring-1 ring-rule">
+              <div class="grid grid-cols-2 gap-px bg-rule">
                 {pair.map((p) => (
-                  <div class="relative aspect-[3/4] bg-surface-alt">
+                  <div class="relative aspect-[3/4] bg-wash">
                     <img
                       src={optimized(p.src)}
                       alt={p.alt}
@@ -114,7 +116,7 @@ const figureFit =
                   </div>
                 ))}
               </div>
-              <figcaption class="px-5 py-3 text-sm text-text-secondary">
+              <figcaption class="border-t border-rule px-4 py-3 text-sm text-mut">
                 Same kitchen, before and after the renovation
               </figcaption>
             </figure>
@@ -130,8 +132,8 @@ const figureFit =
             // the img attrs reserves the box pre-load, so nothing shifts
             // when the (transformed) photo arrives.
             <figure
-              class="mx-auto w-full overflow-hidden rounded-2xl bg-surface shadow-lg ring-1 ring-border"
-              style={`max-width: min(${((36 * heroPhoto.width) / heroPhoto.height).toFixed(2)}rem, 100%)`}>
+              class="rv mx-auto w-full overflow-hidden bg-paper ring-1 ring-rule"
+              style={`max-width: min(${((30 * heroPhoto.width) / heroPhoto.height).toFixed(2)}rem, 100%)`}>
               <img
                 src={optimized(heroPhoto.src)}
                 width={heroPhoto.width}
@@ -140,7 +142,7 @@ const figureFit =
                 fetchpriority="high"
                 class="block h-auto w-full"
               />
-              <figcaption class="px-5 py-3 text-sm text-text-secondary">
+              <figcaption class="border-t border-rule px-4 py-3 text-sm text-mut">
                 {heroPhoto.caption}
               </figcaption>
             </figure>
@@ -150,22 +152,20 @@ const figureFit =
     </div>
   </section>
 
-  <section class="bg-surface-alt py-20 sm:py-28" aria-labelledby="scope">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+  <section
+    class="bg-wash px-[clamp(20px,4.5vw,64px)] py-[clamp(72px,11vh,132px)]"
+    aria-labelledby="scope">
+    <div class="mx-auto max-w-[1080px]">
       <div class="mx-auto max-w-xl">
         <h2
           id="scope"
-          class="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+          class="rv font-serif text-[clamp(24px,3vw,38px)] leading-[1.2] text-ink">
           {service.listTitle}
         </h2>
-        <ul class="mt-8 space-y-4">
+        <ul class="rv mt-8 border-t border-rule">
           {
             service.list.map((item) => (
-              <li class="flex gap-3 text-lg leading-7 text-text-body">
-                <Check
-                  class="mt-1 h-5 w-5 flex-none text-secondary"
-                  aria-hidden="true"
-                />
+              <li class="border-b border-rule py-4 text-lg leading-7 text-ink">
                 {item}
               </li>
             ))
@@ -173,7 +173,7 @@ const figureFit =
         </ul>
         {
           service.stays && (
-            <p class="mt-8 border-t border-border pt-6 text-base leading-7 text-text-body">
+            <p class="rv mt-8 border-t border-rule pt-6 text-base leading-7 text-mut">
               <span class="font-semibold text-ink">What stays:</span>{" "}
               {service.stays}
             </p>
@@ -184,19 +184,19 @@ const figureFit =
   </section>
 
   {
-    morePhotos.length > 0 ? (
-      <section class="bg-bg-base py-20 sm:py-28" aria-labelledby="more-photos">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div class="mx-auto max-w-xl text-center">
-            <h2
-              id="more-photos"
-              class="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-              From real jobs
-            </h2>
-          </div>
-          <ul class="mx-auto mt-12 flex max-w-5xl flex-wrap items-start justify-center gap-8">
+    morePhotos.length > 0 && (
+      <section
+        class="px-[clamp(20px,4.5vw,64px)] py-[clamp(72px,11vh,132px)]"
+        aria-labelledby="more-photos">
+        <div class="mx-auto max-w-[1080px]">
+          <h2
+            id="more-photos"
+            class="rv text-center font-serif text-[clamp(24px,3vw,38px)] leading-[1.2] text-ink">
+            From real jobs
+          </h2>
+          <ul class="mt-12 flex flex-wrap items-start justify-center gap-8">
             {morePhotos.map((p) => (
-              <li class="max-w-full">
+              <li class="rv max-w-full">
                 {p.reveal ? (
                   <StripReveal
                     reveal={p.reveal}
@@ -214,7 +214,7 @@ const figureFit =
                       decoding="async"
                       class="block h-auto max-h-[32rem] w-auto max-w-full"
                     />
-                    <figcaption class="w-0 min-w-full px-5 py-3 text-sm text-text-secondary">
+                    <figcaption class="w-0 min-w-full border-t border-rule px-4 py-3 text-sm text-mut">
                       {p.caption}
                     </figcaption>
                   </figure>
@@ -224,8 +224,32 @@ const figureFit =
           </ul>
         </div>
       </section>
-    ) : (
-      <div class="h-px w-full bg-border" />
+    )
+  }
+
+  {
+    service.videos && service.videos.length > 0 && (
+      <section
+        class="bg-wash px-[clamp(20px,4.5vw,64px)] py-[clamp(72px,11vh,132px)]"
+        aria-labelledby="service-videos">
+        <div class="mx-auto max-w-[1080px]">
+          <h2
+            id="service-videos"
+            class="rv font-serif text-[clamp(24px,3vw,38px)] leading-[1.2] text-ink">
+            See it in action
+          </h2>
+          <p class="rv mb-10 mt-2 max-w-[52ch] text-base leading-7 text-mut">
+            Real footage from jobs around Perth.
+          </p>
+          <ul class="flex flex-wrap items-start gap-4">
+            {service.videos.map((v) => (
+              <li class="rv w-[calc(50%-0.5rem)] sm:w-64">
+                <VideoEmbed id={v.id} ratio={v.ratio} caption={v.caption} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
     )
   }
 
@@ -233,17 +257,19 @@ const figureFit =
 
   <QuoteCta heading={`Need a quote for ${nb(what)}?`} service={what} />
 
-  <section class="bg-surface-alt py-16 sm:py-20" aria-labelledby="other-jobs">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+  <section
+    class="bg-wash px-[clamp(20px,4.5vw,64px)] py-16 sm:py-20"
+    aria-labelledby="other-jobs">
+    <div class="mx-auto max-w-[1080px]">
       <h2
         id="other-jobs"
-        class="text-center text-2xl font-bold tracking-tight text-ink">
+        class="rv text-center font-serif text-2xl leading-snug text-ink">
         Other jobs we do
       </h2>
-      <ul class="mx-auto mt-8 flex max-w-3xl flex-wrap justify-center gap-3">
+      <ul class="mx-auto mt-8 flex max-w-3xl flex-wrap justify-center gap-2.5">
         {
           others.map((s) => (
-            <li>
+            <li class="rv">
               <a href={`/services/${s.slug}/`} class={pill}>
                 {nb(s.name)}
               </a>
@@ -251,6 +277,17 @@ const figureFit =
           ))
         }
       </ul>
+      <p class="rv mt-8 text-center">
+        <a
+          href="/services/"
+          class="group inline-flex min-h-11 items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-ink transition-colors hover:text-sand">
+          All services
+          <ArrowRight
+            class="h-4 w-4 transition-transform duration-300 motion-safe:group-hover:translate-x-1"
+            aria-hidden="true"
+          />
+        </a>
+      </p>
     </div>
   </section>
 </Layout>

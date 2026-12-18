@@ -5,37 +5,60 @@ import QuoteCta from "../components/QuoteCta.astro";
 import StripReveal from "../components/StripReveal.astro";
 import { fireplaceReveal } from "../data/services";
 import { SITE, optimized, photo } from "../site";
+
+const principles = [
+  {
+    title: "Careful with what stays",
+    body: "The furniture and fixtures you're keeping get treated with care. We work around them and put everything back where it was.",
+  },
+  {
+    title: "The rubbish goes with us",
+    body: "Whatever comes out is loaded up and taken away. No skip left sitting in the yard.",
+  },
+  {
+    title: "One number for the whole house",
+    body: "From the handyman list to a full renovation, with licensed electrical, plumbing and gas through our subbies.",
+  },
+];
 ---
 
 <Layout
-  title={`About ${SITE.name} | Strip Outs & Removals Perth`}
-  description={`${SITE.name} is a small Perth business doing careful strip outs, removals and renovations. Real jobs, real photos. Call or text ${SITE.phone} for a free quote.`}
+  title={`About ${SITE.name} | Property Maintenance Perth`}
+  description={`${SITE.name} is a small Perth business doing property maintenance, handyman jobs, end-of-lease cleaning, renovations, strip outs and non-structural demolition. Real jobs, real photos. Call or text ${SITE.phone} for a free quote.`}
   image={optimized(photo("4.webp"))}
   imageAlt="Scraping back an old floor on a strip out job in Perth">
-  <section class="bg-bg-base py-12 sm:py-24">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+  <section
+    class="px-[clamp(20px,4.5vw,64px)] pb-[clamp(56px,8vh,96px)] pt-32 sm:pt-36">
+    <div class="mx-auto max-w-[1080px]">
       <div
-        class="grid grid-cols-1 gap-x-12 gap-y-10 sm:grid-cols-2 sm:items-start">
-        <div class="max-w-xl">
-          <h1 class="text-4xl font-bold tracking-tight text-ink sm:text-5xl">
-            About <span class="sm:whitespace-nowrap">{SITE.name}</span>
+        class="grid grid-cols-1 gap-x-14 gap-y-10 lg:grid-cols-2 lg:items-start">
+        <div class="rv max-w-xl">
+          <h1 class="text-[clamp(34px,4.6vw,56px)] leading-[1.1] text-ink">
+            About <span class="whitespace-nowrap">{SITE.name}</span>
           </h1>
-          <div class="mt-6 space-y-5 text-lg leading-8 text-text-body">
+          <div class="mt-6 space-y-5 text-lg leading-8 text-mut">
             <p>
-              {SITE.name} is a small Perth business doing strip outs, removals and
-              non-structural demolition, plus kitchen and floor renovations.
+              {SITE.name} is a small Perth business keeping houses in order. We
+              work for homeowners, and for the property managers who look after
+              rentals.
             </p>
             <p>
-              We take out what's going and leave what's staying. The fixtures and
-              furniture that stay are treated with care, and whatever comes out
-              goes with us.
+              The work runs from handyman repairs and end-of-lease cleans to
+              painting, garden tidy-ups, kitchen and bathroom renovations, floor
+              replacement, strip outs and non-structural demolition. When a job
+              needs a licence, our subcontractors handle the electrical, plumbing
+              and gas.
             </p>
-            <p>When we're done, the place is left clean and ready for the next trade.</p>
+            <p>
+              Take out what's going. Leave what's staying. Furniture and fixtures
+              you're keeping get treated with care, and whatever comes out leaves
+              with us. When we're done, the place is clean and ready for the next
+              trade.
+            </p>
           </div>
           <CtaButtons class="mt-8" />
         </div>
-        <div
-          class="overflow-hidden rounded-2xl bg-surface-alt shadow-lg ring-1 ring-border">
+        <figure class="rv overflow-hidden bg-paper ring-1 ring-rule">
           <img
             src={optimized(photo("4.webp"))}
             width="960"
@@ -44,33 +67,65 @@ import { SITE, optimized, photo } from "../site";
             fetchpriority="high"
             class="block h-auto w-full"
           />
-        </div>
+          <figcaption class="border-t border-rule px-4 py-3 text-sm text-mut">
+            Scraping back what's left of the old floor
+          </figcaption>
+        </figure>
       </div>
     </div>
   </section>
 
-  <section class="bg-surface-alt py-20 sm:py-28" aria-labelledby="left-intact">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
-        <div class="max-w-xl">
-          <h2
-            id="left-intact"
-            class="text-3xl font-bold tracking-tight text-balance text-ink sm:text-4xl">
-            Mantel off. Fireplace intact.
-          </h2>
-          <p class="mt-4 text-lg leading-8 text-text-body">
-            What "leave what's staying" looks like on a real job. Same
-            fireplace, same spot. Only the mantel is gone.
-          </p>
-        </div>
-        <StripReveal
-          reveal={fireplaceReveal}
-          caption="Timber mantel removed, Perth"
-          class="mx-auto w-full max-w-md"
-        />
+  <section
+    class="bg-wash px-[clamp(20px,4.5vw,64px)] py-[clamp(72px,11vh,132px)]"
+    aria-labelledby="left-intact">
+    <div
+      class="mx-auto grid max-w-[1080px] grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
+      <div class="rv">
+        <span class="block h-px w-14 bg-sand" aria-hidden="true"></span>
+        <h2
+          id="left-intact"
+          class="mt-6 max-w-[16ch] font-serif text-[clamp(26px,3.4vw,42px)] leading-[1.22] text-ink">
+          Mantel off. Fireplace intact.
+        </h2>
+        <p class="mt-5 max-w-[44ch] text-base leading-7 text-mut">
+          What "leave what's staying" looks like on a real job. Same fireplace,
+          same spot. Only the mantel is gone.
+        </p>
       </div>
+      <StripReveal
+        reveal={fireplaceReveal}
+        caption="Timber mantel removed, Perth"
+        class="mx-auto w-full max-w-md"
+      />
     </div>
   </section>
 
-  <QuoteCta heading="Need a room stripped out before the work starts?" />
+  <section
+    class="px-[clamp(20px,4.5vw,64px)] py-[clamp(72px,11vh,132px)]"
+    aria-labelledby="how-we-work">
+    <div class="mx-auto max-w-[1080px]">
+      <h2
+        id="how-we-work"
+        class="rv font-serif text-[clamp(24px,3vw,38px)] leading-[1.2] text-ink">
+        How we work
+      </h2>
+      <ol class="mt-12 grid grid-cols-1 gap-x-10 gap-y-10 sm:grid-cols-3">
+        {
+          principles.map((p, i) => (
+            <li class="rv border-t border-rule pt-5">
+              <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-sand">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <h3 class="mt-4 font-serif text-xl leading-snug text-ink">
+                {p.title}
+              </h3>
+              <p class="mt-2 text-base leading-7 text-mut">{p.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <QuoteCta heading="Need a hand around the house?" />
 </Layout>

@@ -1,0 +1,114 @@
+---
+// Job footage behind a poster: Gumlet embeds or plain mp4 files. Nothing
+// loads until the play button is pressed, so a wall of players never ships
+// as empty dark boxes. The wrapper reserves the video's own aspect ratio so
+// the page doesn't jump when the player arrives.
+import { Play } from "@lucide/astro";
+
+interface Props {
+  id?: string;
+  src?: string;
+  poster?: string;
+  ratio?: string;
+  caption?: string;
+  class?: string;
+}
+
+const {
+  id,
+  src,
+  poster: posterProp,
+  ratio = "9 / 16",
+  caption,
+  class: className = "",
+} = Astro.props;
+
+const poster =
+  posterProp ??
+  (id
+    ? `https://video.gumlet.io/69f0e7739c68b6349a92818d/${id}/thumbnail-1-0.png?format=auto&w=640`
+    : "");
+const label = caption ? `Play video: ${caption}` : "Play video";
+---
+
+<figure class:list={["overflow-hidden ring-1 ring-rule", className]}>
+  <div class="relative w-full bg-ink" style={`aspect-ratio: ${ratio};`}>
+    <button
+      type="button"
+      class="group absolute inset-0 h-full w-full cursor-pointer overflow-hidden"
+      data-kind={id ? "gumlet" : "file"}
+      data-id={id}
+      data-src={src}
+      aria-label={label}>
+      {
+        poster && (
+          <img
+            src={poster}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            width="640"
+            height="800"
+            class="h-full w-full object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.04]"
+          />
+        )
+      }
+      <span
+        class="absolute inset-0 bg-gradient-to-t from-ink/45 via-ink/0 to-ink/0"
+        aria-hidden="true"></span>
+      <span
+        class="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-bone text-ink ring-1 ring-ink/10 transition duration-300 group-hover:scale-105 group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-sand"
+        aria-hidden="true">
+        <Play size={20} strokeWidth={1.75} fill="currentColor" class="ml-0.5" />
+      </span>
+    </button>
+  </div>
+  {
+    caption && (
+      <figcaption class="border-t border-rule bg-paper px-3 py-2.5 text-xs font-medium leading-5 text-mut">
+        {caption}
+      </figcaption>
+    )
+  }
+</figure>
+
+<script>
+  document
+    .querySelectorAll<HTMLButtonElement>("button[data-kind]")
+    .forEach((button) => {
+      button.addEventListener(
+        "click",
+        () => {
+          const kind = button.dataset.kind;
+          const id = button.dataset.id;
+          const src = button.dataset.src;
+          const title = button.getAttribute("aria-label") ?? "Job footage";
+          let player: HTMLElement | null = null;
+
+          if (kind === "gumlet" && id) {
+            const frame = document.createElement("iframe");
+            frame.src = `https://play.gumlet.io/embed/${id}?autoplay=true`;
+            frame.title = title;
+            frame.className = "absolute inset-0 h-full w-full border-0";
+            frame.referrerPolicy = "origin";
+            frame.allow =
+              "accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen; clipboard-write";
+            frame.setAttribute("allowfullscreen", "");
+            player = frame;
+          } else if (src) {
+            const video = document.createElement("video");
+            video.src = src;
+            video.className = "absolute inset-0 h-full w-full bg-ink object-cover";
+            video.controls = true;
+            video.autoplay = true;
+            video.playsInline = true;
+            video.setAttribute("aria-label", title);
+            player = video;
+          }
+
+          if (player) button.replaceWith(player);
+        },
+        { once: true },
+      );
+    });
+</script>

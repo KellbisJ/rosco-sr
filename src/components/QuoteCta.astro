@@ -9,19 +9,23 @@ interface Props {
 
 const {
   heading,
-  body = "Tell us what's coming out and when. We'll come back with a free, straight quote.",
+  body = "Tell us what needs doing and when. We'll come back with a free, straight quote.",
   service,
 } = Astro.props;
 ---
 
-<section class="bg-bg-base py-20 sm:py-28" aria-label="Get a quote">
-  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    <div class="mx-auto max-w-xl text-center">
-      <h2 class="text-3xl font-bold tracking-tight text-balance text-ink sm:text-4xl">
-        {heading}
-      </h2>
-      <p class="mt-4 text-lg leading-7 text-text-body">{body}</p>
-      <CtaButtons class="mt-10" align="center" service={service} />
-    </div>
+<section
+  class="px-[clamp(20px,4.5vw,64px)] py-[clamp(72px,11vh,132px)]"
+  aria-label="Get a quote">
+  <div class="mx-auto max-w-[820px] text-center">
+    <span class="rv mx-auto block h-px w-14 bg-sand" aria-hidden="true"></span>
+    <h2
+      class="rv mt-6 font-serif text-[clamp(26px,3.4vw,42px)] leading-[1.2] text-ink">
+      {heading}
+    </h2>
+    <p class="rv mx-auto mt-4 max-w-[52ch] text-lg leading-8 text-mut">
+      {body}
+    </p>
+    <CtaButtons class="rv mt-10" align="center" service={service} />
   </div>
 </section>
